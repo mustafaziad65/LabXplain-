@@ -4,38 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f8fc">
 <title>LabXplain | مكتبة المحاضرات</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+  --blue:#1769aa;
+  --blue-dark:#104c7e;
+  --teal:#16a6a1;
+  --bg:#f4f8fc;
+  --white:#ffffff;
+  --text:#263b50;
+  --muted:#788b9e;
+  --border:#e1eaf2;
+  --shadow:0 5px 20px rgba(35,75,110,.07);
+}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#172b4d}
-header{background:#0756a5;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{margin:10px 0 0}
-main{max-width:900px;margin:25px auto;padding:0 15px}
-.panel{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #16365c12}
-h2{color:#0756a5;margin-top:0}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.subject{background:#eaf3ff;border:1px solid #d5e7fc;padding:16px;border-radius:10px;text-align:center;cursor:pointer;font-weight:bold;color:#0756a5}
-.subject.active{background:#0756a5;color:white}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd6e2;border-radius:8px;font-size:15px}
-button{background:#0756a5;color:white;border:0;cursor:pointer;font-weight:bold}
-button:hover{opacity:.9}
-.secondary{background:#53677d}
-.danger{background:#c0392b}
-.file{padding:14px;border:1px solid #e0e8f1;border-radius:9px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.file a{color:#0756a5;font-weight:bold;text-decoration:none}
-.file small{display:block;color:#667;margin-top:5px}
-.hidden{display:none}
-.note{color:#65758b;font-size:13px}
-footer{text-align:center;padding:25px;color:#718096}
+
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+header{
+  background:linear-gradient(120deg,#104c7e,#1769aa);
+  color:white;
+  padding:38px 18px;
+  text-align:center;
+  border-bottom:4px solid var(--teal);
+}
+
+.logo{
+  width:66px;
+  height:66px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:18px;
+  font-size:34px;
+}
+
+header h1{
+  margin:0;
+  font-size:35px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+header p{
+  margin:12px 0 0;
+  color:#e0effb;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.header-label{
+  display:inline-block;
+  margin-top:17px;
+  padding:7px 15px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:1px;
+  color:#d9f6f3;
+}
+
+main{
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.panel{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  margin-bottom:21px;
+  box-shadow:var(--shadow);
+}
+
+h2{
+  color:var(--blue-dark);
+  font-size:20px;
+  margin:0 0 22px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+
+.subject{
+  background:#f3f8fd;
+  border:1px solid #dce9f4;
+  padding:17px 10px;
+  border-radius:10px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+  color:var(--blue-dark);
+  transition:.2s;
+}
+
+.subject:hover{
+  background:#e7f2fb;
+  border-color:#9dc6e6;
+  transform:translateY(-2px);
+}
+
+.subject.active{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+  box-shadow:0 4px 12px rgba(23,105,170,.18);
+}
+
+.file{
+  padding:16px;
+  border:1px solid var(--border);
+  background:#fbfdff;
+  border-radius:10px;
+  margin:11px 0;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  transition:.2s;
+}
+
+.file:hover{
+  border-color:#b8d5e9;
+  background:#f5faff;
+}
+
+.file strong{
+  color:#29445e;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.file small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:12px;
+}
+
+.file a{
+  color:var(--blue);
+  font-weight:bold;
+  text-decoration:none;
+  background:#eaf4fc;
+  border:1px solid #d7e8f6;
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.file a:hover{
+  background:#dceefa;
+}
+
+input,select,button{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border:1px solid #d9e4ed;
+  border-radius:8px;
+  font-size:14px;
+  font-family:inherit;
+  outline:none;
+}
+
+input,select{
+  background:#fbfdff;
+  color:var(--text);
+}
+
+input:focus,select:focus{
+  border-color:#69a9d5;
+  box-shadow:0 0 0 3px rgba(23,105,170,.08);
+}
+
+input::placeholder{
+  color:#99a9b8;
+}
+
+input[type="file"]{
+  font-size:13px;
+  color:var(--muted);
+}
+
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.2s;
+}
+
+button:hover{
+  background:var(--blue-dark);
+}
+
+.secondary{
+  background:#71869a;
+}
+
+.secondary:hover{
+  background:#5c7084;
+}
+
+.danger{
+  background:#d94a52;
+}
+
+.danger:hover{
+  background:#b93640;
+}
+
+.file .danger{
+  width:auto;
+  padding:9px 16px;
+  margin:0;
+  font-size:12px;
+}
+
+h3{
+  color:var(--blue-dark);
+  font-size:17px;
+}
+
+.note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+#adminMessage{
+  color:var(--teal);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.empty-state{
+  text-align:center;
+  padding:28px 10px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.empty-state span{
+  display:block;
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.admin-label{
+  display:inline-block;
+  padding:6px 12px;
+  background:#eaf4fc;
+  border:1px solid #d9e9f6;
+  border-radius:6px;
+  color:var(--blue);
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+footer{
+  text-align:center;
+  padding:25px 15px;
+  background:#edf3f8;
+  border-top:1px solid var(--border);
+  color:#7b8fa1;
+  font-size:12px;
+  line-height:2;
+}
+
+footer strong{
+  color:var(--blue);
+}
+
+@media(max-width:600px){
+  header{padding:32px 15px}
+  header h1{font-size:30px}
+  main{margin:19px auto;padding:0 12px}
+  .panel{padding:17px 14px}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .subject{padding:15px 7px;font-size:13px}
+  .file{align-items:flex-start}
+  .file a{width:100%;text-align:center}
+  .file .danger{width:100%}
+  h2{font-size:18px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🔬 LabXplain</h1>
+<div class="logo">🔬</div>
+<h1>LabXplain</h1>
 <p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
+<div class="header-label">MEDICAL LABORATORY SCIENCES</div>
 </header>
 
 <main>
@@ -59,6 +351,7 @@ footer{text-align:center;padding:25px;color:#718096}
 </div>
 
 <div id="adminArea" class="hidden">
+<div class="admin-label">ADMIN PANEL</div>
 <h3>إضافة محاضرة جديدة</h3>
 <input id="title" placeholder="عنوان المحاضرة">
 <select id="subjectSelect">
@@ -77,11 +370,15 @@ footer{text-align:center;padding:25px;color:#718096}
 </section>
 </main>
 
-<footer>LabXplain © 2026</footer>
+<footer>
+<strong>LabXplain</strong> © 2026
+<br>
+Your Educational Laboratory Library
+</footer>
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
