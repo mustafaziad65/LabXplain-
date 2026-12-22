@@ -4,42 +4,269 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LabXplain | المكتبة الطبية</title>
+<title>LabXplain | مكتبة المحاضرات</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#173454}
-header{background:#103b68;color:white;text-align:center;padding:35px 15px}
-header h1{font-size:35px;margin:0}
-header p{color:#c9e0f7}
-main{max-width:900px;margin:25px auto;padding:15px}
-h2{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.card{background:white;padding:25px 12px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #0001;text-decoration:none;color:#173454}
-.card span{font-size:32px}
-.card h3{margin-bottom:5px}
-.card p{font-size:13px;color:#718096}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#172b4d}
+header{background:#0756a5;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0 0}
+main{max-width:900px;margin:25px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #16365c12}
+h2{color:#0756a5;margin-top:0}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.subject{background:#eaf3ff;border:1px solid #d5e7fc;padding:16px;border-radius:10px;text-align:center;cursor:pointer;font-weight:bold;color:#0756a5}
+.subject.active{background:#0756a5;color:white}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd6e2;border-radius:8px;font-size:15px}
+button{background:#0756a5;color:white;border:0;cursor:pointer;font-weight:bold}
+button:hover{opacity:.9}
+.secondary{background:#53677d}
+.danger{background:#c0392b}
+.file{padding:14px;border:1px solid #e0e8f1;border-radius:9px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.file a{color:#0756a5;font-weight:bold;text-decoration:none}
+.file small{display:block;color:#667;margin-top:5px}
+.hidden{display:none}
+.note{color:#65758b;font-size:13px}
 footer{text-align:center;padding:25px;color:#718096}
-@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🔬 LabXplain</h1>
-<p>Medical Laboratory Educational Library</p>
+<p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
 </header>
+
 <main>
-<h2>📚 المكتبة التعليمية</h2>
-<p style="text-align:center;color:#718096">اختر المادة للوصول إلى المحاضرات والملخصات</p>
-<div class="grid">
-<a class="card" href="#"><span>🦠</span><h3>الطفيليات</h3><p>Parasitology</p></a>
-<a class="card" href="#"><span>❤️</span><h3>الفسلجة</h3><p>Physiology</p></a>
-<a class="card" href="#"><span>🔬</span><h3>البكتيريا</h3><p>Bacteriology</p></a>
-<a class="card" href="#"><span>🧬</span><h3>الأنسجة</h3><p>Histology</p></a>
-<a class="card" href="#"><span>⚗️</span><h3>الكيمياء</h3><p>Chemistry</p></a>
-<a class="card" href="#"><span>📊</span><h3>الإحصاء</h3><p>Biostatistics</p></a>
+<section class="panel">
+<h2>📚 المواد الدراسية</h2>
+<div class="subjects" id="subjects"></div>
+</section>
+
+<section class="panel">
+<h2 id="listTitle">📄 جميع المحاضرات</h2>
+<div id="materials">جاري تحميل المحاضرات...</div>
+</section>
+
+<section class="panel">
+<h2>🔐 دخول الأدمن</h2>
+<div id="loginArea">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button id="loginBtn">تسجيل الدخول</button>
+<p class="note">هذه المنطقة مخصصة لإدارة المكتبة.</p>
 </div>
+
+<div id="adminArea" class="hidden">
+<h3>إضافة محاضرة جديدة</h3>
+<input id="title" placeholder="عنوان المحاضرة">
+<select id="subjectSelect">
+<option value="Parasitology">Parasitology</option>
+<option value="Physiology">Physiology</option>
+<option value="Bacteriology">Bacteriology</option>
+<option value="Histology">Histology</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Biostatistics">Biostatistics</option>
+</select>
+<input id="pdfFile" type="file" accept="application/pdf">
+<button id="uploadBtn">رفع المحاضرة</button>
+<button id="logoutBtn" class="secondary">تسجيل الخروج</button>
+<p id="adminMessage" class="note"></p>
+</div>
+</section>
 </main>
-<footer>© 2026 LabXplain | جميع الحقوق محفوظة</footer>
+
+<footer>LabXplain © 2026</footer>
+
+<script>
+const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const BUCKET = "LabXplain bucket";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const subjects = [
+"Parasitology","Physiology","Bacteriology",
+"Histology","Chemistry","Biostatistics"
+];
+
+let selectedSubject = "";
+
+const subjectsBox = document.getElementById("subjects");
+
+subjects.forEach(subject => {
+  const btn = document.createElement("button");
+  btn.className = "subject";
+  btn.textContent = subject;
+  btn.onclick = () => {
+    selectedSubject = subject;
+    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    loadMaterials();
+  };
+  subjectsBox.appendChild(btn);
+});
+
+async function loadMaterials(){
+  const container = document.getElementById("materials");
+  const heading = document.getElementById("listTitle");
+  heading.textContent = selectedSubject ? "📄 محاضرات " + selectedSubject : "📄 جميع المحاضرات";
+  container.textContent = "جاري تحميل المحاضرات...";
+
+  let query = db.from("materials").select("*").order("created_at",{ascending:false});
+  if(selectedSubject) query = query.eq("subject",selectedSubject);
+
+  const {data,error} = await query;
+
+  if(error){
+    container.textContent = "تعذر تحميل المحاضرات. حاول تحديث الصفحة.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  if(!data || data.length === 0){
+    container.textContent = "لا توجد محاضرات مضافة حالياً.";
+    return;
+  }
+
+  data.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "file";
+
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = "📘 " + item.title;
+    const details = document.createElement("small");
+    details.textContent = item.subject;
+    info.append(name,details);
+
+    const link = document.createElement("a");
+    const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(item.file_path);
+    link.href = urlData.publicUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "عرض / تحميل PDF";
+
+    box.append(info,link);
+
+    if(document.getElementById("adminArea").classList.contains("hidden") === false){
+      const del = document.createElement("button");
+      del.className = "danger";
+      del.textContent = "حذف";
+      del.style.width = "auto";
+      del.onclick = () => deleteMaterial(item);
+      box.appendChild(del);
+    }
+
+    container.appendChild(box);
+  });
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const {error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");
+    return;
+  }
+
+  await checkSession();
+};
+
+async function checkSession(){
+  const {data} = await db.auth.getSession();
+  const loggedIn = !!data.session;
+
+  document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
+  document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
+
+  await loadMaterials();
+}
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  await checkSession();
+};
+
+document.getElementById("uploadBtn").onclick = async () => {
+  const title = document.getElementById("title").value.trim();
+  const subject = document.getElementById("subjectSelect").value;
+  const file = document.getElementById("pdfFile").files[0];
+  const message = document.getElementById("adminMessage");
+
+  if(!title || !file){
+    message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";
+    return;
+  }
+
+  if(file.type !== "application/pdf"){
+    message.textContent = "يرجى اختيار ملف PDF فقط.";
+    return;
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path = subject + "/" + Date.now() + "-" + safeName;
+
+  message.textContent = "جاري رفع الملف...";
+
+  const {error:uploadError} = await db.storage.from(BUCKET).upload(path,file,{
+    contentType:"application/pdf",
+    upsert:false
+  });
+
+  if(uploadError){
+    message.textContent = "فشل رفع الملف: " + uploadError.message;
+    return;
+  }
+
+  const {error:insertError} = await db.from("materials").insert({
+    title,
+    subject,
+    file_name:file.name,
+    file_path:path
+  });
+
+  if(insertError){
+    await db.storage.from(BUCKET).remove([path]);
+    message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
+    return;
+  }
+
+  message.textContent = "تمت إضافة المحاضرة بنجاح.";
+  document.getElementById("title").value = "";
+  document.getElementById("pdfFile").value = "";
+  await loadMaterials();
+};
+
+async function deleteMaterial(item){
+  if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
+
+  const {error:fileError} = await db.storage.from(BUCKET).remove([item.file_path]);
+
+  if(fileError){
+    alert("تعذر حذف الملف: " + fileError.message);
+    return;
+  }
+
+  const {error:rowError} = await db.from("materials").delete().eq("id",item.id);
+
+  if(rowError){
+    alert("تم حذف الملف لكن تعذر حذف بياناته.");
+    return;
+  }
+
+  await loadMaterials();
+}
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(checkSession,0);
+});
+
+checkSession();
+</script>
 </body>
 </html>
-
