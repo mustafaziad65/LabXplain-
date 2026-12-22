@@ -4,38 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>LabXplain | مكتبة المحاضرات</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+  --bg:#090909;
+  --surface:#141414;
+  --surface2:#1b1b1b;
+  --gold:#c9a45c;
+  --gold-light:#e7ca8b;
+  --blue:#4aa9e8;
+  --text:#f5f2eb;
+  --muted:#99958d;
+  --border:rgba(201,164,92,.2);
+}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#172b4d}
-header{background:#0756a5;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0;font-size:32px}
-header p{margin:10px 0 0}
-main{max-width:900px;margin:25px auto;padding:0 15px}
-.panel{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #16365c12}
-h2{color:#0756a5;margin-top:0}
-.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.subject{background:#eaf3ff;border:1px solid #d5e7fc;padding:16px;border-radius:10px;text-align:center;cursor:pointer;font-weight:bold;color:#0756a5}
-.subject.active{background:#0756a5;color:white}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd6e2;border-radius:8px;font-size:15px}
-button{background:#0756a5;color:white;border:0;cursor:pointer;font-weight:bold}
-button:hover{opacity:.9}
-.secondary{background:#53677d}
-.danger{background:#c0392b}
-.file{padding:14px;border:1px solid #e0e8f1;border-radius:9px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.file a{color:#0756a5;font-weight:bold;text-decoration:none}
-.file small{display:block;color:#667;margin-top:5px}
-.hidden{display:none}
-.note{color:#65758b;font-size:13px}
-footer{text-align:center;padding:25px;color:#718096}
+
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:
+    radial-gradient(ellipse at top,rgba(201,164,92,.07),transparent 40%),
+    #090909;
+  color:var(--text);
+  min-height:100vh;
+}
+
+header{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:48px 18px 42px;
+  background:linear-gradient(135deg,#111,#1b1915 55%,#0b0b0b);
+  border-bottom:1px solid var(--border);
+}
+
+header:before{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  border:1px solid rgba(201,164,92,.12);
+  border-radius:50%;
+  top:-170px;
+  right:-65px;
+}
+
+header:after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid rgba(201,164,92,.1);
+  border-radius:50%;
+  bottom:-170px;
+  left:-65px;
+}
+
+.logo{
+  width:76px;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 15px;
+  border:1px solid rgba(201,164,92,.45);
+  border-radius:22px;
+  background:linear-gradient(145deg,#29251c,#151515);
+  box-shadow:0 0 30px rgba(201,164,92,.1);
+  font-size:37px;
+}
+
+header h1{
+  margin:0;
+  font-size:clamp(32px,7vw,45px);
+  font-weight:900;
+  letter-spacing:1px;
+  color:var(--gold-light);
+}
+
+header p{
+  color:#c3bfb6;
+  margin:12px 0 0;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.header-label{
+  display:inline-block;
+  margin-top:19px;
+  padding:7px 16px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:var(--gold);
+  background:rgba(201,164,92,.06);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+main{
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.panel{
+  background:linear-gradient(145deg,#171717,#111);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  margin-bottom:21px;
+  box-shadow:0 10px 35px rgba(0,0,0,.3);
+}
+
+h2{
+  color:var(--gold-light);
+  font-size:20px;
+  margin:0 0 22px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+h2:after{
+  content:"";
+  width:30px;
+  height:2px;
+  background:var(--gold);
+  margin-right:auto;
+  border-radius:5px;
+}
+
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+
+.subject{
+  background:#1d1d1d;
+  border:1px solid #34302a;
+  padding:18px 10px;
+  border-radius:11px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:bold;
+  color:#d8d2c7;
+  transition:.25s;
+}
+
+.subject:hover{
+  background:#28241c;
+  border-color:var(--gold);
+  color:var(--gold-light);
+  transform:translateY(-3px);
+}
+
+.subject.active{
+  background:linear-gradient(120deg,#9b783b,#d2b16c);
+  border-color:var(--gold-light);
+  color:#17130d;
+  box-shadow:0 5px 20px rgba(201,164,92,.18);
+}
+
+.file{
+  padding:16px;
+  border:1px solid #302c25;
+  background:#191919;
+  border-radius:11px;
+  margin:11px 0;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  transition:.2s;
+}
+
+.file:hover{
+  border-color:rgba(201,164,92,.5);
+  background:#202020;
+}
+
+.file strong{
+  color:#f2eee5;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.file small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:12px;
+}
+
+.file a{
+  color:var(--gold-light);
+  font-weight:bold;
+  text-decoration:none;
+  background:rgba(201,164,92,.08);
+  border:1px solid rgba(201,164,92,.3);
+  padding:10px 14px;
+  border-radius:8px;
+  font-size:13px;
+  transition:.2s;
+}
+
+.file a:hover{
+  background:rgba(201,164,92,.17);
+  border-color:var(--gold);
+}
+
+input,select,button{
+  width:100%;
+  padding:13px 14px;
+  margin:8px 0;
+  border:1px solid #35322d;
+  border-radius:9px;
+  font-size:14px;
+  font-family:inherit;
+  outline:none;
+}
+
+input,select{
+  background:#101010;
+  color:var(--text);
+  transition:.2s;
+}
+
+input::placeholder{
+  color:#77736d;
+}
+
+input:focus,select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,164,92,.08);
+}
+
+input[type="file"]{
+  color:var(--muted);
+}
+
+input[type="file"]::file-selector-button{
+  background:#30291c;
+  color:var(--gold-light);
+  border:0;
+  padding:8px 12px;
+  border-radius:6px;
+  margin-left:10px;
+  cursor:pointer;
+}
+
+button{
+  background:linear-gradient(110deg,#927039,#c9a45c);
+  color:#17130d;
+  border:0;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.2s;
+}
+
+button:hover{
+  filter:brightness(1.15);
+  transform:translateY(-2px);
+}
+
+.secondary{
+  background:#343434;
+  color:#e8e3d9;
+}
+
+.secondary:hover{
+  background:#484848;
+}
+
+.danger{
+  background:#a9323c;
+  color:white;
+}
+
+.danger:hover{
+  background:#c63d48;
+}
+
+.file .danger{
+  width:auto;
+  padding:9px 15px;
+  margin:0;
+  font-size:12px;
+}
+
+h3{
+  color:var(--gold-light);
+  font-size:17px;
+}
+
+.note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+#adminMessage{
+  color:#77cdb1;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.empty-state{
+  text-align:center;
+  padding:30px 12px;
+  color:var(--muted);
+  line-height:2;
+}
+
+.empty-state span{
+  display:block;
+  font-size:32px;
+  margin-bottom:8px;
+}
+
+.admin-label{
+  display:inline-block;
+  background:rgba(201,164,92,.08);
+  color:var(--gold-light);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:6px 12px;
+  font-size:11px;
+  margin-bottom:12px;
+}
+
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#77736b;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  line-height:2;
+  background:#0d0d0d;
+}
+
+footer strong{
+  color:var(--gold);
+}
+
+@media(max-width:600px){
+  header{padding:38px 15px}
+  header h1{font-size:33px}
+  main{margin:20px auto;padding:0 12px}
+  .panel{padding:18px 14px}
+  .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .subject{padding:15px 7px;font-size:13px}
+  .file{align-items:flex-start}
+  .file a{width:100%;text-align:center}
+  .file .danger{width:100%}
+  h2{font-size:18px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>🔬 LabXplain</h1>
+<div class="logo">🔬</div>
+<h1>LabXplain</h1>
 <p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
+<div class="header-label">MEDICAL LABORATORY SCIENCES</div>
 </header>
 
 <main>
@@ -59,6 +402,7 @@ footer{text-align:center;padding:25px;color:#718096}
 </div>
 
 <div id="adminArea" class="hidden">
+<div class="admin-label">ADMIN PANEL</div>
 <h3>إضافة محاضرة جديدة</h3>
 <input id="title" placeholder="عنوان المحاضرة">
 <select id="subjectSelect">
@@ -77,11 +421,15 @@ footer{text-align:center;padding:25px;color:#718096}
 </section>
 </main>
 
-<footer>LabXplain © 2026</footer>
+<footer>
+<strong>LabXplain</strong> © 2026
+<br>
+Your Educational Laboratory Library
+</footer>
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
