@@ -1,469 +1,94 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080f1e">
 <title>LabXplain | مكتبة المحاضرات</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root{
-  --bg:#080f1e;
-  --surface:#101c30;
-  --surface2:#14243b;
-  --blue:#168cff;
-  --cyan:#39d5ff;
-  --text:#edf5ff;
-  --muted:#91a5bf;
-  --border:rgba(125,170,220,.16);
-  --danger:#ff5364;
-}
-
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
-body{
-  margin:0;
-  font-family:Arial,Tahoma,sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 5%,rgba(0,120,255,.14),transparent 35%),
-    radial-gradient(ellipse at 90% 45%,rgba(0,210,255,.07),transparent 35%),
-    var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-
-header{
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  padding:55px 18px 48px;
-  background:linear-gradient(135deg,#0d1b33,#102b4c 55%,#073d68);
-  border-bottom:1px solid rgba(57,213,255,.25);
-}
-
-header:before,
-header:after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(57,213,255,.13);
-  border-radius:50%;
-  width:280px;
-  height:280px;
-  pointer-events:none;
-}
-
-header:before{top:-190px;right:-80px}
-header:after{bottom:-230px;left:-80px}
-
-.logo{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:75px;
-  height:75px;
-  border-radius:23px;
-  background:rgba(22,140,255,.16);
-  border:1px solid rgba(57,213,255,.35);
-  box-shadow:0 0 35px rgba(22,140,255,.2);
-  font-size:37px;
-  margin-bottom:15px;
-}
-
-header h1{
-  margin:0;
-  font-size:clamp(32px,7vw,46px);
-  font-weight:900;
-  letter-spacing:1px;
-  background:linear-gradient(90deg,#fff,#53cfff);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-}
-
-header p{
-  color:#b5cce5;
-  margin:13px 0 0;
-  font-size:15px;
-  line-height:1.8;
-}
-
-.header-tag{
-  display:inline-block;
-  margin-top:20px;
-  padding:7px 16px;
-  border:1px solid rgba(57,213,255,.25);
-  background:rgba(57,213,255,.08);
-  color:#75ddff;
-  border-radius:30px;
-  font-size:12px;
-}
-
-main{
-  max-width:1050px;
-  margin:30px auto;
-  padding:0 17px;
-}
-
-.panel{
-  position:relative;
-  background:linear-gradient(145deg,rgba(20,36,59,.96),rgba(12,25,43,.96));
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:24px;
-  margin-bottom:22px;
-  box-shadow:0 12px 35px rgba(0,0,0,.17);
-  animation:appear .5s ease both;
-}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-h2{
-  color:var(--text);
-  margin:0 0 21px;
-  font-size:20px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-h2:after{
-  content:"";
-  height:2px;
-  width:35px;
-  background:var(--cyan);
-  border-radius:5px;
-  margin-right:auto;
-  box-shadow:0 0 12px var(--cyan);
-}
-
-h3{
-  color:#dcecff;
-  font-size:17px;
-}
-
-.subjects{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:13px;
-}
-
-.subject{
-  position:relative;
-  overflow:hidden;
-  background:rgba(26,49,78,.65);
-  border:1px solid rgba(120,170,220,.17);
-  padding:19px 10px;
-  border-radius:13px;
-  text-align:center;
-  cursor:pointer;
-  font-weight:bold;
-  color:#c5d9ef;
-  transition:.25s;
-}
-
-.subject:hover{
-  transform:translateY(-4px);
-  border-color:var(--blue);
-  background:rgba(22,140,255,.13);
-  color:white;
-  box-shadow:0 8px 22px rgba(0,120,255,.13);
-}
-
-.subject.active{
-  background:linear-gradient(135deg,#0878e8,#12b6e9);
-  border-color:#51d8ff;
-  color:white;
-  box-shadow:0 5px 24px rgba(0,145,255,.27);
-}
-
-.subject:before{
-  content:"";
-  display:block;
-  width:25px;
-  height:3px;
-  background:var(--cyan);
-  margin:0 auto 10px;
-  border-radius:5px;
-}
-
-.file{
-  padding:17px;
-  border:1px solid var(--border);
-  background:rgba(20,39,63,.7);
-  border-radius:13px;
-  margin:12px 0;
-  display:flex;
-  gap:13px;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  transition:.2s;
-}
-
-.file:hover{
-  border-color:rgba(57,213,255,.4);
-  background:rgba(24,51,80,.8);
-}
-
-.file strong{
-  color:#edf6ff;
-  font-size:15px;
-  line-height:1.8;
-}
-
-.file small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:12px;
-}
-
-.file a{
-  color:#69d9ff;
-  font-weight:bold;
-  text-decoration:none;
-  padding:10px 14px;
-  border:1px solid rgba(57,213,255,.3);
-  border-radius:9px;
-  background:rgba(57,213,255,.07);
-  font-size:13px;
-  transition:.2s;
-}
-
-.file a:hover{
-  background:rgba(57,213,255,.17);
-  border-color:var(--cyan);
-}
-
-input,select,button{
-  width:100%;
-  padding:13px 14px;
-  margin:8px 0;
-  border:1px solid var(--border);
-  border-radius:10px;
-  font-size:14px;
-  font-family:inherit;
-  outline:none;
-}
-
-input,select{
-  background:#0a1729;
-  color:var(--text);
-  transition:.2s;
-}
-
-input::placeholder{color:#7187a1}
-
-input:focus,select:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(22,140,255,.12);
-}
-
-input[type="file"]{
-  color:var(--muted);
-}
-
-input[type="file"]::file-selector-button{
-  background:#19395d;
-  color:#d9edff;
-  border:0;
-  padding:8px 12px;
-  border-radius:7px;
-  margin-left:10px;
-  cursor:pointer;
-}
-
-button{
-  background:linear-gradient(110deg,#0878e8,#08a9db);
-  color:white;
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-  transition:.22s;
-}
-
-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.12);
-  box-shadow:0 7px 18px rgba(0,130,255,.2);
-}
-
-button:active{transform:scale(.98)}
-
-.secondary{
-  background:#354963;
-}
-
-.danger{
-  background:linear-gradient(110deg,#b92e47,#ed475d);
-}
-
-.file .danger{
-  width:auto;
-  padding:9px 15px;
-  margin:0;
-  font-size:12px;
-}
-
-#loginArea,
-#adminArea{
-  max-width:550px;
-}
-
-.note{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
-#adminMessage{
-  color:#6de3bd;
-  padding-top:5px;
-}
-
-.hidden{display:none!important}
-
-.empty-state{
-  text-align:center;
-  padding:30px 12px;
-  color:var(--muted);
-  line-height:2;
-}
-
-.empty-state span{
-  display:block;
-  font-size:32px;
-  margin-bottom:8px;
-}
-
-.admin-label{
-  display:inline-block;
-  background:rgba(22,140,255,.12);
-  color:#74caff;
-  border:1px solid rgba(22,140,255,.25);
-  border-radius:7px;
-  padding:6px 11px;
-  font-size:12px;
-  margin-bottom:12px;
-}
-
-footer{
-  text-align:center;
-  padding:28px 15px;
-  color:#7289a5;
-  border-top:1px solid var(--border);
-  font-size:12px;
-  line-height:2;
-}
-
-footer strong{color:#57caff}
-
-@media(max-width:600px){
-  header{padding:42px 15px 38px}
-  main{margin:20px auto;padding:0 12px}
-  .panel{padding:18px 15px;border-radius:15px}
-  .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .subject{padding:15px 7px;font-size:13px}
-  .file{align-items:flex-start}
-  .file a{width:100%;text-align:center}
-  .file .danger{width:100%}
-  h2{font-size:18px}
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#172b4d}
+header{background:#0756a5;color:white;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin:10px 0 0}
+main{max-width:900px;margin:25px auto;padding:0 15px}
+.panel{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 15px #16365c12}
+h2{color:#0756a5;margin-top:0}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.subject{background:#eaf3ff;border:1px solid #d5e7fc;padding:16px;border-radius:10px;text-align:center;cursor:pointer;font-weight:bold;color:#0756a5}
+.subject.active{background:#0756a5;color:white}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd6e2;border-radius:8px;font-size:15px}
+button{background:#0756a5;color:white;border:0;cursor:pointer;font-weight:bold}
+button:hover{opacity:.9}
+.secondary{background:#53677d}
+.danger{background:#c0392b}
+.file{padding:14px;border:1px solid #e0e8f1;border-radius:9px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.file a{color:#0756a5;font-weight:bold;text-decoration:none}
+.file small{display:block;color:#667;margin-top:5px}
+.hidden{display:none}
+.note{color:#65758b;font-size:13px}
+footer{text-align:center;padding:25px;color:#718096}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🔬</div>
-  <h1>LabXplain</h1>
-  <p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
-  <div class="header-tag">MEDICAL LABORATORY SCIENCES</div>
+<h1>🔬 LabXplain</h1>
+<p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
 </header>
 
 <main>
-
 <section class="panel">
-  <h2>📚 المواد الدراسية</h2>
-  <div class="subjects" id="subjects"></div>
+<h2>📚 المواد الدراسية</h2>
+<div class="subjects" id="subjects"></div>
 </section>
 
 <section class="panel">
-  <h2 id="listTitle">📄 جميع المحاضرات</h2>
-  <div id="materials">
-    <div class="empty-state">
-      <span>⌛</span>
-      جاري تحميل المحاضرات...
-    </div>
-  </div>
+<h2 id="listTitle">📄 جميع المحاضرات</h2>
+<div id="materials">جاري تحميل المحاضرات...</div>
 </section>
 
 <section class="panel">
-  <h2>🔐 لوحة تحكم الأدمن</h2>
+<h2>🔐 دخول الأدمن</h2>
+<div id="loginArea">
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button id="loginBtn">تسجيل الدخول</button>
+<p class="note">هذه المنطقة مخصصة لإدارة المكتبة.</p>
+</div>
 
-  <div id="loginArea">
-    <div class="admin-label">ADMIN ACCESS</div>
-    <p class="note">سجّل الدخول لإدارة المكتبة وإضافة المحاضرات.</p>
-
-    <input id="email" type="email" placeholder="البريد الإلكتروني">
-    <input id="password" type="password" placeholder="كلمة المرور">
-
-    <button id="loginBtn">تسجيل الدخول ←</button>
-  </div>
-
-  <div id="adminArea" class="hidden">
-    <div class="admin-label">ADMIN PANEL</div>
-    <h3>➕ إضافة محاضرة جديدة</h3>
-
-    <input id="title" placeholder="عنوان المحاضرة">
-
-    <select id="subjectSelect">
-      <option value="Parasitology">Parasitology</option>
-      <option value="Physiology">Physiology</option>
-      <option value="Bacteriology">Bacteriology</option>
-      <option value="Histology">Histology</option>
-      <option value="Chemistry">Chemistry</option>
-      <option value="Biostatistics">Biostatistics</option>
-    </select>
-
-    <input id="pdfFile" type="file" accept="application/pdf">
-
-    <button id="uploadBtn">⬆ رفع المحاضرة</button>
-    <button id="logoutBtn" class="secondary">تسجيل الخروج</button>
-
-    <p id="adminMessage" class="note"></p>
-  </div>
+<div id="adminArea" class="hidden">
+<h3>إضافة محاضرة جديدة</h3>
+<input id="title" placeholder="عنوان المحاضرة">
+<select id="subjectSelect">
+<option value="Parasitology">Parasitology</option>
+<option value="Physiology">Physiology</option>
+<option value="Bacteriology">Bacteriology</option>
+<option value="Histology">Histology</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Biostatistics">Biostatistics</option>
+</select>
+<input id="pdfFile" type="file" accept="application/pdf">
+<button id="uploadBtn">رفع المحاضرة</button>
+<button id="logoutBtn" class="secondary">تسجيل الخروج</button>
+<p id="adminMessage" class="note"></p>
+</div>
 </section>
-
 </main>
 
-<footer>
-  <strong>LabXplain</strong> © 2026
-  <br>
-  Your Educational Laboratory Library
-</footer>
+<footer>LabXplain © 2026</footer>
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIRZeHAg_qRBRioZN";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const subjects = [
-  "Parasitology",
-  "Physiology",
-  "Bacteriology",
-  "Histology",
-  "Chemistry",
-  "Biostatistics"
+"Parasitology","Physiology","Bacteriology",
+"Histology","Chemistry","Biostatistics"
 ];
 
 let selectedSubject = "";
@@ -474,44 +99,23 @@ subjects.forEach(subject => {
   const btn = document.createElement("button");
   btn.className = "subject";
   btn.textContent = subject;
-
   btn.onclick = () => {
     selectedSubject = subject;
-
-    document.querySelectorAll(".subject").forEach(x => {
-      x.classList.remove("active");
-    });
-
+    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
     btn.classList.add("active");
     loadMaterials();
   };
-
   subjectsBox.appendChild(btn);
 });
 
 async function loadMaterials(){
   const container = document.getElementById("materials");
   const heading = document.getElementById("listTitle");
+  heading.textContent = selectedSubject ? "📄 محاضرات " + selectedSubject : "📄 جميع المحاضرات";
+  container.textContent = "جاري تحميل المحاضرات...";
 
-  heading.textContent = selectedSubject
-    ? "📄 محاضرات " + selectedSubject
-    : "📄 جميع المحاضرات";
-
-  container.innerHTML = `
-    <div class="empty-state">
-      <span>⌛</span>
-      جاري تحميل المحاضرات...
-    </div>
-  `;
-
-  let query = db
-    .from("materials")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(selectedSubject){
-    query = query.eq("subject",selectedSubject);
-  }
+  let query = db.from("materials").select("*").order("created_at",{ascending:false});
+  if(selectedSubject) query = query.eq("subject",selectedSubject);
 
   const {data,error} = await query;
 
@@ -523,12 +127,7 @@ async function loadMaterials(){
   container.replaceChildren();
 
   if(!data || data.length === 0){
-    container.innerHTML = `
-      <div class="empty-state">
-        <span>📂</span>
-        لا توجد محاضرات مضافة حالياً.
-      </div>
-    `;
+    container.textContent = "لا توجد محاضرات مضافة حالياً.";
     return;
   }
 
@@ -537,22 +136,14 @@ async function loadMaterials(){
     box.className = "file";
 
     const info = document.createElement("div");
-
     const name = document.createElement("strong");
     name.textContent = "📘 " + item.title;
-
     const details = document.createElement("small");
     details.textContent = item.subject;
-
     info.append(name,details);
 
     const link = document.createElement("a");
-
-    const {data:urlData} = db
-      .storage
-      .from(BUCKET)
-      .getPublicUrl(item.file_path);
-
+    const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(item.file_path);
     link.href = urlData.publicUrl;
     link.target = "_blank";
     link.rel = "noopener";
@@ -560,14 +151,12 @@ async function loadMaterials(){
 
     box.append(info,link);
 
-    if(!document.getElementById("adminArea").classList.contains("hidden")){
+    if(document.getElementById("adminArea").classList.contains("hidden") === false){
       const del = document.createElement("button");
-
       del.className = "danger";
       del.textContent = "حذف";
       del.style.width = "auto";
       del.onclick = () => deleteMaterial(item);
-
       box.appendChild(del);
     }
 
@@ -578,16 +167,7 @@ async function loadMaterials(){
 document.getElementById("loginBtn").onclick = async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
-
-  if(!email || !password){
-    alert("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
-    return;
-  }
-
-  const {error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  const {error} = await db.auth.signInWithPassword({email,password});
 
   if(error){
     alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");
@@ -601,11 +181,8 @@ async function checkSession(){
   const {data} = await db.auth.getSession();
   const loggedIn = !!data.session;
 
-  document.getElementById("loginArea")
-    .classList.toggle("hidden",loggedIn);
-
-  document.getElementById("adminArea")
-    .classList.toggle("hidden",!loggedIn);
+  document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
+  document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
 
   await loadMaterials();
 }
@@ -620,7 +197,6 @@ document.getElementById("uploadBtn").onclick = async () => {
   const subject = document.getElementById("subjectSelect").value;
   const file = document.getElementById("pdfFile").files[0];
   const message = document.getElementById("adminMessage");
-  const uploadBtn = document.getElementById("uploadBtn");
 
   if(!title || !file){
     message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";
@@ -635,73 +211,48 @@ document.getElementById("uploadBtn").onclick = async () => {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
   const path = subject + "/" + Date.now() + "-" + safeName;
 
-  uploadBtn.disabled = true;
-  uploadBtn.textContent = "جاري رفع المحاضرة...";
-  message.textContent = "يرجى الانتظار...";
+  message.textContent = "جاري رفع الملف...";
 
-  const {error:uploadError} = await db
-    .storage
-    .from(BUCKET)
-    .upload(path,file,{
-      contentType:"application/pdf",
-      upsert:false
-    });
+  const {error:uploadError} = await db.storage.from(BUCKET).upload(path,file,{
+    contentType:"application/pdf",
+    upsert:false
+  });
 
   if(uploadError){
     message.textContent = "فشل رفع الملف: " + uploadError.message;
-    uploadBtn.disabled = false;
-    uploadBtn.textContent = "⬆ رفع المحاضرة";
     return;
   }
 
-  const {error:insertError} = await db
-    .from("materials")
-    .insert({
-      title,
-      subject,
-      file_name:file.name,
-      file_path:path
-    });
+  const {error:insertError} = await db.from("materials").insert({
+    title,
+    subject,
+    file_name:file.name,
+    file_path:path
+  });
 
   if(insertError){
     await db.storage.from(BUCKET).remove([path]);
-
-    message.textContent =
-      "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
-
-    uploadBtn.disabled = false;
-    uploadBtn.textContent = "⬆ رفع المحاضرة";
+    message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
     return;
   }
 
-  message.textContent = "✓ تمت إضافة المحاضرة بنجاح.";
-
+  message.textContent = "تمت إضافة المحاضرة بنجاح.";
   document.getElementById("title").value = "";
   document.getElementById("pdfFile").value = "";
-
-  uploadBtn.disabled = false;
-  uploadBtn.textContent = "⬆ رفع المحاضرة";
-
   await loadMaterials();
 };
 
 async function deleteMaterial(item){
   if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
 
-  const {error:fileError} = await db
-    .storage
-    .from(BUCKET)
-    .remove([item.file_path]);
+  const {error:fileError} = await db.storage.from(BUCKET).remove([item.file_path]);
 
   if(fileError){
     alert("تعذر حذف الملف: " + fileError.message);
     return;
   }
 
-  const {error:rowError} = await db
-    .from("materials")
-    .delete()
-    .eq("id",item.id);
+  const {error:rowError} = await db.from("materials").delete().eq("id",item.id);
 
   if(rowError){
     alert("تم حذف الملف لكن تعذر حذف بياناته.");
@@ -717,6 +268,5 @@ db.auth.onAuthStateChange(() => {
 
 checkSession();
 </script>
-
 </body>
 </html>
