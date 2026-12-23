@@ -84,6 +84,8 @@ button,input,select{font-family:inherit}
 .file-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .pdf-link,.danger{border:0;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;white-space:nowrap}
 .pdf-link{background:#40206F;color:#fff}.pdf-link:hover{background:#5B3194}
+.download-link{background:#16834A;color:#fff;border:0;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.download-link:hover{background:#116B3B}
 .danger{background:var(--danger);color:#fff}.danger:hover{background:#a93636}
 .empty{padding:28px 12px;text-align:center;color:var(--muted);line-height:2}
 .schedule{margin-top:0}.schedule-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
@@ -241,7 +243,7 @@ button:active,.pdf-link:active{transform:scale(.97)}button:focus-visible,.pdf-li
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -436,6 +438,18 @@ function renderMaterials(){
   const actions=document.createElement("div");actions.className="file-actions";
   const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(item.file_path);
   const link=document.createElement("a");link.className="pdf-link";link.href=urlData.publicUrl;link.target="_blank";link.rel="noopener";link.textContent=t("viewPdf");actions.appendChild(link);
+
+  // Direct PDF download: Supabase Storage's download query requests
+  // Content-Disposition: attachment, so the browser downloads the file.
+  const download=document.createElement("a");
+  download.className="download-link";
+  const downloadName=item.file_name||((item.title||"lecture")+".pdf");
+  download.href=urlData.publicUrl+(urlData.publicUrl.includes("?")?"&":"?")+"download="+encodeURIComponent(downloadName);
+  download.setAttribute("download",downloadName);
+  download.textContent=currentLang==="ar"?"⬇ تنزيل":"⬇ Download";
+  download.setAttribute("aria-label",currentLang==="ar"?"تنزيل المحاضرة":"Download lecture");
+  actions.appendChild(download);
+
   if(isAdmin){const del=document.createElement("button");del.type="button";del.className="danger";del.textContent=t("delete");del.addEventListener("click",()=>deleteMaterial(item));actions.appendChild(del);}
   box.append(info,actions);container.appendChild(box);
  });
