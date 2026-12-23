@@ -371,14 +371,37 @@ $("themeBtn").addEventListener("click",()=>{currentTheme=currentTheme==="dark"?"
 $("languageBtn").addEventListener("click",()=>{currentLang=currentLang==="ar"?"en":"ar";localStorage.setItem("labxplain-language",currentLang);applyLanguage();});
 
 async function loadMaterials(){
- const container=$("materials");container.textContent=t("loading");
- // Keep the existing materials query and storage paths intact; filters are local.
- const {data,error}=await db.from("materials").select("*").order("created_at",{ascending:false});
- if(error){container.textContent=t("loadFail");console.error(error);return;}
- allMaterials=data||[];
- $("materialCount").textContent=allMaterials.length;
- renderSubjects();
- renderMaterials();
+ const container = $("materials");
+ container.textContent = t("loading");
+
+ try {
+  // Keep the existing materials query and storage paths intact; filters are local.
+  const { data, error } = await db
+   .from("materials")
+   .select("*")
+   .order("created_at", { ascending: false });
+
+  if(error) {
+   console.error("Supabase load error:", error);
+   container.textContent =
+    "خطأ تحميل المحاضرات: " + (error.message || t("loadFail"));
+   $("searchMeta").textContent =
+    error.code || "Database Error";
+   return;
+  }
+
+  allMaterials = data || [];
+  $("materialCount").textContent = allMaterials.length;
+
+  renderSubjects();
+  renderMaterials();
+
+ } catch(error) {
+  console.error("Unexpected error while loading materials:", error);
+  container.textContent =
+   "خطأ اتصال: " + (error.message || "تحقق من الاتصال");
+  $("searchMeta").textContent = "Connection Error";
+ }
 }
 function renderMaterials(){
  const container=$("materials");
