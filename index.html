@@ -290,4 +290,195 @@ const subjects = [
   {name:"Histology",icon:"🔬"},
   {name:"Chemistry",icon:"⚗️"},
   {name:"Biostatistics",icon:"📊"},
-  {name:"Computer
+  {name:"Computer application",icon:"💻"},
+  {name:"MCQs file",icon:"📝"}
+];
+let selectedSubject = "";
+let allMaterials = [];
+const subjectsBox = document.getElementById("subjects");
+
+subjects.forEach(subject => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "subject";
+  btn.innerHTML = `<span class="subject-icon">${subject.icon}</span><strong></strong><small>محاضرات + ملفات</small><span class="arrow">←</span>`;
+  btn.querySelector("strong").textContent = subject.name;
+  btn.addEventListener("click", () => {
+    selectedSubject = subject.name;
+    document.getElementById("subjectFilter").value = subject.name;
+    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    renderMaterials();
+    document.getElementById("materialsSection").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  subjectsBox.appendChild(btn);
+});
+
+document.getElementById("showAllBtn").addEventListener("click", clearFilter);
+document.getElementById("clearFilterBtn").addEventListener("click", clearFilter);
+document.getElementById("materialSearch").addEventListener("input", renderMaterials);
+document.getElementById("subjectFilter").addEventListener("change", event => {
+  selectedSubject = event.target.value;
+  document.querySelectorAll(".subject").forEach(x => x.classList.toggle("active", x.querySelector("strong").textContent === selectedSubject && !!selectedSubject));
+  renderMaterials();
+});
+document.getElementById("resetSearchBtn").addEventListener("click", () => {
+  document.getElementById("materialSearch").value = "";
+  document.getElementById("subjectFilter").value = "";
+  clearFilter();
+});
+function clearFilter(){
+  selectedSubject = "";
+  document.getElementById("subjectFilter").value = "";
+  document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
+  renderMaterials();
+}
+
+async function loadMaterials(){
+  const container = document.getElementById("materials");
+  const heading = document.getElementById("listTitle");
+  heading.textContent = selectedSubject ? "📘 محاضرات " + selectedSubject : "📘 جميع المحاضرات";
+  container.textContent = "جاري تحميل المحاضرات...";
+  // Fetch the full catalogue once; search and subject filters are applied locally.
+  const {data,error} = await db.from("materials").select("*").order("created_at",{ascending:false});
+  if(error){
+    container.textContent = "تعذر تحميل المحاضرات. حاول تحديث الصفحة.";
+    return;
+  }
+  allMaterials = data || [];
+  document.getElementById("materialCount").textContent = allMaterials.length;
+  renderMaterials();
+}
+
+function renderMaterials(){
+  const container = document.getElementById("materials");
+  const heading = document.getElementById("listTitle");
+  const searchTerm = document.getElementById("materialSearch").value.trim().toLocaleLowerCase();
+  const subjectFilter = document.getElementById("subjectFilter").value;
+  const activeSubject = subjectFilter || selectedSubject;
+  heading.textContent = activeSubject ? "📘 محاضرات " + activeSubject : "📘 جميع المحاضرات";
+  const filtered = allMaterials.filter(item => {
+    const matchesSubject = !activeSubject || item.subject === activeSubject;
+    const searchable = [item.title,item.subject,item.file_name].filter(Boolean).join(" ").toLocaleLowerCase();
+    return matchesSubject && (!searchTerm || searchable.includes(searchTerm));
+  });
+  document.getElementById("searchMeta").textContent = `عرض ${filtered.length} من أصل ${allMaterials.length} محاضرة`;
+  container.replaceChildren();
+  if(filtered.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = searchTerm || activeSubject ? "🔎 لم نعثر على نتائج مطابقة. جرّب تغيير كلمات البحث أو الفلتر." : "📂 لا توجد محاضرات مضافة حالياً.";
+    container.appendChild(empty);
+    return;
+  }
+  const isAdmin = !document.getElementById("adminArea").classList.contains("hidden");
+  filtered.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "file";
+    const info = document.createElement("div");
+    info.className = "file-info";
+    const name = document.createElement("strong");
+    name.textContent = "📄 " + item.title;
+    const details = document.createElement("small");
+    details.textContent = item.subject;
+    info.append(name,details);
+    const actions = document.createElement("div");
+    actions.className = "file-actions";
+    const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(item.file_path);
+    const link = document.createElement("a");
+    link.className = "pdf-link";
+    link.href = urlData.publicUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "⬇ عرض / تحميل PDF";
+    actions.appendChild(link);
+    if(isAdmin){
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "danger";
+      del.textContent = "حذف";
+      del.addEventListener("click", () => deleteMaterial(item));
+      actions.appendChild(del);
+    }
+    box.append(info,actions);
+    container.appendChild(box);
+  });
+}
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if(error){alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");return;}
+  await checkSession();
+});
+
+async function checkSession(){
+  const {data} = await db.auth.getSession();
+  const loggedIn = !!data.session;
+  document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
+  document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
+  await loadMaterials();
+}
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await db.auth.signOut();
+  await checkSession();
+});
+
+document.getElementById("uploadBtn").addEventListener("click", async () => {
+  const title = document.getElementById("title").value.trim();
+  const subject = document.getElementById("subjectSelect").value;
+  const file = document.getElementById("pdfFile").files[0];
+  const message = document.getElementById("adminMessage");
+  if(!title || !file){message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";return;}
+  if(file.type !== "application/pdf"){message.textContent = "يرجى اختيار ملف PDF فقط.";return;}
+  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g,"");
+  const path = subject + "/" + Date.now() + "-" + safeName;
+  message.textContent = "جاري رفع الملف...";
+  const {error:uploadError} = await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
+  if(uploadError){message.textContent = "فشل رفع الملف: " + uploadError.message;return;}
+  const {error:insertError} = await db.from("materials").insert({title,subject,file_name:file.name,file_path:path});
+  if(insertError){
+    await db.storage.from(BUCKET).remove([path]);
+    message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
+    return;
+  }
+  message.textContent = "تمت إضافة المحاضرة بنجاح.";
+  document.getElementById("title").value = "";
+  document.getElementById("pdfFile").value = "";
+  await loadMaterials();
+});
+
+async function deleteMaterial(item){
+  if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
+  const {error:fileError} = await db.storage.from(BUCKET).remove([item.file_path]);
+  if(fileError){alert("تعذر حذف الملف: " + fileError.message);return;}
+  const {error:rowError} = await db.from("materials").delete().eq("id",item.id);
+  if(rowError){alert("تم حذف الملف لكن تعذر حذف بياناته.");return;}
+  await loadMaterials();
+}
+
+/* Ripple animation at the exact click point; existing actions remain unchanged. */
+document.addEventListener("click", event => {
+  const control = event.target.closest("button, .pdf-link");
+  if(!control) return;
+  const rect = control.getBoundingClientRect();
+  const size = Math.max(rect.width,rect.height) * 2;
+  const ripple = document.createElement("span");
+  ripple.className = "ripple";
+  ripple.style.width = size + "px";
+  ripple.style.height = size + "px";
+  ripple.style.left = (event.clientX - rect.left - size/2) + "px";
+  ripple.style.top = (event.clientY - rect.top - size/2) + "px";
+  const old = control.querySelector(".ripple");
+  if(old) old.remove();
+  control.appendChild(ripple);
+  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+});
+
+db.auth.onAuthStateChange(() => {setTimeout(checkSession,0);});
+checkSession();
+</script>
+</body>
+</html>
