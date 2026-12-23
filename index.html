@@ -3,481 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09264B">
+<meta name="theme-color" content="#32145E">
 <meta name="description" content="LabXplain - Medical Laboratory Learning Library">
 <link rel="icon" type="image/jpeg" href="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg">
 <title>LabXplain | منصتك التعليمية</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --navy:#40206F;--navy2:#5B3194;--blue:#8654C7;--sky:#F4ECFF;
-  --bg:#FBF8FF;--white:#fff;--text:#33234A;--muted:#887B9B;
-  --border:#E9DFF5;--gold:#FFC928;--danger:#C74747;--success:#23866B;
+ --navy:#40206F;--navy2:#5B3194;--blue:#8654C7;--sky:#F4ECFF;
+ --bg:#FBF8FF;--white:#fff;--text:#33234A;--muted:#887B9B;
+ --border:#E9DFF5;--gold:#FFC928;--danger:#C74747;--success:#23866B;
+ --surface:#fff;--surface2:#F4ECFF;--shadow:0 5px 18px #40206F10;
+}
+html[data-theme="dark"]{
+ --bg:#15111D;--white:#211A2B;--surface:#211A2B;--surface2:#30243E;
+ --text:#F1EAF8;--muted:#B8A9C8;--border:#40334F;--sky:#30243E;
+ --navy:#D8C1F5;--navy2:#B995E8;--blue:#C29CEB;--shadow:0 5px 18px #0005;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh;transition:background .2s,color .2s}
 button,input,select{font-family:inherit}
-.topbar{height:78px;background:linear-gradient(110deg,#32145E,#60349A);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #08264b25}
+.topbar{min-height:78px;background:linear-gradient(110deg,#32145E,#60349A);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;gap:16px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #08264b25}
 .brand{display:flex;align-items:center;gap:12px;min-width:220px}
 .brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:13px;padding:3px}
 .brand-name{font-size:24px;font-weight:900;letter-spacing:.2px}
-.brand small{display:block;font-size:11px;color:#c8d8eb;margin-top:3px}
-.top-links{display:flex;align-items:center;gap:9px}
-.top-links a,.top-links button{color:#eaf2fc;text-decoration:none;background:transparent;border:0;padding:12px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
+.brand small{display:block;font-size:11px;color:#d9c9ed;margin-top:3px}
+.top-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.top-links a,.top-links button{color:#f1eafa;text-decoration:none;background:transparent;border:0;padding:11px 12px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}
 .top-links a:hover,.top-links button:hover,.top-links .current{background:#ffffff18;color:#fff}
-.top-user{font-size:13px;color:#d7e5f5;white-space:nowrap}
+.header-tools{display:flex;align-items:center;gap:8px}
+.tool-btn{border:1px solid #ffffff45;background:#ffffff16;color:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:bold;white-space:nowrap}
+.top-user{font-size:12px;color:#e5d9f2;white-space:nowrap}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;width:100%;max-width:none;margin:0;padding:20px}
 .sidebar{grid-column:2;grid-row:1;background:linear-gradient(180deg,#35165F,#60349A);color:white;border-radius:20px;padding:22px 15px;min-height:calc(100vh - 118px);position:sticky;top:98px;align-self:start;display:flex;flex-direction:column;gap:8px}
-.side-title{font-size:11px;color:#a9c2df;padding:4px 12px 12px;letter-spacing:1px}
-.side-link{border:0;background:transparent;color:#e8f1fc;text-decoration:none;text-align:right;padding:14px 13px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:12px}
+.side-title{font-size:11px;color:#d2bce9;padding:4px 12px 12px;letter-spacing:1px}
+.side-link{border:0;background:transparent;color:#f0e8fa;text-decoration:none;text-align:right;text-align:start;padding:14px 13px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:12px}
 .side-link:hover,.side-link.active{background:#ffffff1c;color:white}
-.side-link.active{box-shadow:inset -4px 0 var(--gold)}
+.side-link.active{box-shadow:inset 4px 0 var(--gold)}
 .side-icon{width:25px;text-align:center;font-size:19px}
 .side-promo{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;border-radius:16px;padding:16px;text-align:center;line-height:1.8}
-.side-promo .promo-icon{font-size:42px}
-.side-promo strong{display:block;font-size:15px}
-.side-promo p{font-size:12px;color:#c9d9ec;margin:6px 0 0}
+.side-promo .promo-icon{font-size:42px}.side-promo strong{display:block;font-size:15px}.side-promo p{font-size:12px;color:#e0d4ed;margin:6px 0 0}
 .content{grid-column:1;grid-row:1;min-width:0;width:100%}
 .hero{min-height:205px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(90deg,#35165F 0%,#60349A 55%,#8055B7 100%);color:white;display:flex;align-items:center;padding:32px 5%;box-shadow:0 8px 24px #0b31501c}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#32145F 0%,#32145Fe8 35%,#32145F40 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover;opacity:.9}
-.hero-content{position:relative;z-index:1;max-width:620px}
+.hero-content{position:relative;z-index:1;max-width:650px}
 .hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px;font-weight:900}
-.hero p{margin:0;color:#e0ecfa;font-size:16px;line-height:1.9}
+.hero p{margin:0;color:#eee4f8;font-size:16px;line-height:1.9}
 .hero-badge{display:inline-block;margin-top:17px;padding:9px 17px;border-radius:30px;background:#ffffff22;border:1px solid #ffffff35;font-size:12px;color:#fff}
-.section{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 5px 18px #153a6410}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:18px;box-shadow:var(--shadow)}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .section-head h2{margin:0;color:var(--navy);font-size:20px;display:flex;align-items:center;gap:9px}
 .section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.text-link{border:1px solid #cfe0f6;background:#F4ECFF;color:var(--navy);padding:9px 14px;border-radius:30px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.text-link{border:1px solid var(--border);background:var(--surface2);color:var(--navy);padding:9px 14px;border-radius:30px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:17px}
-.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 13px #153a640d}
-.stat-icon{width:48px;height:48px;display:grid;place-items:center;background:#F4ECFF;border-radius:15px;font-size:24px;flex-shrink:0}
-.stat strong{display:block;font-size:23px;color:var(--navy)}
-.stat span{font-size:12px;color:var(--muted)}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.stat-icon{width:48px;height:48px;display:grid;place-items:center;background:var(--surface2);border-radius:15px;font-size:24px;flex-shrink:0}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
 .subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.subject{min-height:145px;border:1px solid #d8e6f8;border-radius:16px;background:linear-gradient(145deg,#fff,#f0f6ff);padding:15px 12px;color:var(--navy);cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden;transition:.22s}
-.subject:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#E8D9FA;top:-48px;right:-35px;opacity:.8}
-.subject .subject-icon{font-size:32px;position:relative}
-.subject strong{font-size:14px;position:relative}
+.subject{min-height:150px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,var(--surface),var(--surface2));padding:15px 12px;color:var(--navy);cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden;transition:.22s}
+.subject:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#B995E833;top:-48px;inset-inline-end:-35px}
+.subject .subject-icon{font-size:32px;position:relative}.subject strong{font-size:14px;position:relative}
 .subject small{color:var(--muted);font-size:11px;position:relative}
-.subject .arrow{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:15px;position:relative}
-.subject.active{background:linear-gradient(145deg,#0c3567,#1c5a98);color:#fff;border-color:#174c83;box-shadow:0 7px 18px #40206F40}
-.subject.active:before{background:#ffffff20}
-.subject.active small{color:#d8e8fb}
-.subject.active .arrow{background:#fff;color:var(--navy)}
+.subject .subject-count{position:relative;background:var(--surface2);border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.subject .arrow{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#40206F;color:#fff;font-size:15px;position:relative}
+.subject.active{background:linear-gradient(145deg,#32145E,#7043A8);color:#fff;border-color:#7043A8;box-shadow:0 7px 18px #40206F40}
+.subject.active:before{background:#ffffff20}.subject.active small{color:#eadcf8}.subject.active .subject-count{background:#ffffff20;border-color:#ffffff40;color:#fff}.subject.active .arrow{background:#fff;color:#40206F}
 .study-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,1fr);gap:17px;margin-top:18px}
-.materials-section{margin-top:0;min-width:0}
-.materials-list{display:grid;gap:10px}
+.materials-section{margin-top:0;min-width:0}.materials-list{display:grid;gap:10px}
 .search-panel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,.8fr) auto;gap:10px;margin:0 0 14px;align-items:center}
 .search-panel input,.search-panel select{margin:0;min-width:0}
 .search-meta{font-size:12px;color:var(--muted);margin:0 0 10px}
-.search-clear{border:1px solid var(--border);background:#F4ECFF;color:var(--navy);border-radius:10px;padding:12px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
-@media(max-width:560px){.search-panel{grid-template-columns:1fr 1fr}.search-panel input{grid-column:1/-1}.search-clear{grid-column:1/-1}}
-.file{border:1px solid var(--border);border-radius:13px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;transition:.2s}
-.file:hover{border-color:#b8cde7;box-shadow:0 5px 14px #153a6410;transform:translateY(-1px)}
-.file-info{min-width:0}
-.file strong{color:var(--navy);font-size:14px;line-height:1.7;display:block;overflow-wrap:anywhere}
-.file small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.search-clear{border:1px solid var(--border);background:var(--surface2);color:var(--navy);border-radius:10px;padding:12px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.file{border:1px solid var(--border);border-radius:13px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);transition:.2s}
+.file:hover{border-color:#B995E8;box-shadow:var(--shadow);transform:translateY(-1px)}
+.file-info{min-width:0}.file strong{color:var(--navy);font-size:14px;line-height:1.7;display:block;overflow-wrap:anywhere}
+.file small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.8}
+.file-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--border);color:var(--navy);border-radius:20px;padding:4px 8px;font-size:10px}
 .file-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .pdf-link,.danger{border:0;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;white-space:nowrap}
-.pdf-link{background:var(--navy);color:#fff}
-.pdf-link:hover{background:var(--navy2)}
-.danger{background:var(--danger);color:#fff}
-.danger:hover{background:#a93636}
+.pdf-link{background:#40206F;color:#fff}.pdf-link:hover{background:#5B3194}
+.danger{background:var(--danger);color:#fff}.danger:hover{background:#a93636}
 .empty{padding:28px 12px;text-align:center;color:var(--muted);line-height:2}
-.schedule{margin-top:0}
-.schedule-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
-.schedule-item:last-child{border-bottom:0}
-.date-chip{width:48px;height:48px;border-radius:14px;background:#F4ECFF;color:var(--navy);display:grid;place-items:center;text-align:center;flex-shrink:0;font-weight:bold}
-.date-chip small{display:block;font-size:10px;color:var(--muted)}
-.schedule-item strong{font-size:13px;color:var(--navy)}
-.schedule-item p{margin:4px 0 0;color:var(--muted);font-size:11px}
-.schedule-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
-.admin-section{margin-top:18px}
-.admin-label{display:inline-block;background:#F4ECFF;color:var(--navy);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:10px}
-input,select{width:100%;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:10px;font-size:14px;background:#fff;color:var(--text);outline:none}
-input:focus,select:focus{border-color:#6595c9;box-shadow:0 0 0 3px #8654C715}
-input::placeholder{color:#98a7b8}
-input[type=file]::file-selector-button{background:#F0E8FA;color:var(--navy);border:0;padding:8px 11px;border-radius:7px;margin-left:9px;cursor:pointer}
+.schedule{margin-top:0}.schedule-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.schedule-item:last-child{border-bottom:0}.date-chip{width:48px;height:48px;border-radius:14px;background:var(--surface2);color:var(--navy);display:grid;place-items:center;text-align:center;flex-shrink:0;font-weight:bold}
+.date-chip small{display:block;font-size:10px;color:var(--muted)}.schedule-item strong{font-size:13px;color:var(--navy)}
+.schedule-item p{margin:4px 0 0;color:var(--muted);font-size:11px}.schedule-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+.admin-section{margin-top:18px}.admin-label{display:inline-block;background:var(--surface2);color:var(--navy);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:10px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.admin-grid input,.admin-grid select{margin:0}
+input,select{width:100%;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--surface);color:var(--text);outline:none}
+input:focus,select:focus{border-color:#A77AD8;box-shadow:0 0 0 3px #8654C715}
+input::placeholder{color:var(--muted)}input[type=file]::file-selector-button{background:var(--surface2);color:var(--navy);border:0;padding:8px 11px;border-radius:7px;margin-inline-end:9px;cursor:pointer}
 .primary-btn,.secondary-btn{width:100%;border:0;border-radius:10px;padding:13px;margin:7px 0;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
-.primary-btn{background:linear-gradient(110deg,#40206F,#7043A8);color:#fff}
-.secondary-btn{background:#F0E8FA;color:var(--navy)}
-.note{font-size:12px;color:var(--muted);line-height:1.8}
-#adminMessage{color:var(--success)}
-.hidden{display:none!important}
-footer{background:#32145F;color:#d7e4f3;margin-top:24px;padding:27px 22px;text-align:center;line-height:2}
-footer strong{font-size:19px;color:#fff}
-.footer-desc{max-width:650px;margin:8px auto;color:#b9cbe0;font-size:12px}
+.primary-btn{background:linear-gradient(110deg,#40206F,#7043A8);color:#fff}.secondary-btn{background:var(--surface2);color:var(--navy)}
+.note{font-size:12px;color:var(--muted);line-height:1.8}#adminMessage{color:var(--success)}.hidden{display:none!important}
+footer{background:#32145F;color:#eee4f8;margin-top:24px;padding:27px 22px;text-align:center;line-height:2}
+footer strong{font-size:19px;color:#fff}.footer-desc{max-width:650px;margin:8px auto;color:#d2c2e5;font-size:12px}
 .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px}
-.footer-links a{color:#fff;text-decoration:none;font-size:13px}
-.footer-copy{border-top:1px solid #ffffff20;padding-top:12px;margin-top:12px;font-size:11px;color:#a9bdd4}
-button,.pdf-link{ -webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:hidden}
-button:active,.pdf-link:active{transform:scale(.97)}
-button:focus-visible,.pdf-link:focus-visible{outline:3px solid #B68AE8;outline-offset:3px}
+.footer-links a{color:#fff;text-decoration:none;font-size:13px}.footer-copy{border-top:1px solid #ffffff20;padding-top:12px;margin-top:12px;font-size:11px;color:#c8b6dc}
+button,.pdf-link{-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:hidden}
+button:active,.pdf-link:active{transform:scale(.97)}button:focus-visible,.pdf-link:focus-visible{outline:3px solid #B68AE8;outline-offset:3px}
 .ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .6s ease-out;background:#ffffff55;pointer-events:none;z-index:0}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 @media(hover:hover){button:hover,.pdf-link:hover{box-shadow:0 7px 17px #40206F25;transform:translateY(-2px)}}
-@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px;width:100%}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.top-links a{padding:10px 8px}}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px;width:100%}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:10px 16px}.top-links a{padding:10px 8px}}
 @media(max-width:760px){
- .topbar{height:auto;min-height:68px;padding:9px 12px;flex-wrap:wrap}
- .brand{min-width:0}.brand img{width:43px;height:43px}.brand-name{font-size:20px}.brand small{font-size:9px}
- .top-links{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
- .top-links a,.top-links button{font-size:12px;padding:8px 10px;white-space:nowrap}
- .top-user{font-size:11px}
- .layout{display:flex;flex-direction:column;padding:12px}
- .sidebar{position:static;min-height:0;order:0;display:flex;flex-direction:row;overflow-x:auto;padding:8px;border-radius:13px;gap:5px}
- .side-title,.side-promo{display:none}
- .side-link{white-space:nowrap;padding:10px 12px;font-size:12px}
- .side-icon{font-size:16px;width:auto}
- .content{order:1}
- .hero{min-height:180px;padding:25px 22px}
- .hero p{font-size:13px}
+ .topbar{height:auto;padding:9px 12px;flex-wrap:wrap}.brand{min-width:0}.brand img{width:43px;height:43px}.brand-name{font-size:20px}.brand small{font-size:9px}
+ .header-tools{margin-inline-start:auto}.top-links{order:3;width:100%;overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap}
+ .top-links a,.top-links button{font-size:12px;padding:8px 10px;white-space:nowrap}.top-user{font-size:11px}
+ .layout{display:flex;flex-direction:column;padding:12px}.sidebar{position:static;min-height:0;order:0;display:flex;flex-direction:row;overflow-x:auto;padding:8px;border-radius:13px;gap:5px}
+ .side-title,.side-promo{display:none}.side-link{white-space:nowrap;padding:10px 12px;font-size:12px}.side-icon{font-size:16px;width:auto}
+ .content{order:1}.hero{min-height:180px;padding:25px 22px}.hero p{font-size:13px}
  .stats{gap:8px}.stat{padding:11px;gap:8px}.stat-icon{width:39px;height:39px;font-size:20px}.stat strong{font-size:19px}.stat span{font-size:10px}
- .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .subject{min-height:130px}
- .study-grid{grid-template-columns:1fr}
- .schedule{order:2}
- .section{padding:15px;margin-top:13px}
- .section-head h2{font-size:17px}
- .file{align-items:flex-start;flex-direction:column}
- .file-actions{width:100%}.pdf-link{flex:1;text-align:center}
+ .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subject{min-height:140px}
+ .study-grid{grid-template-columns:1fr}.schedule{order:2}.section{padding:15px;margin-top:13px}.section-head h2{font-size:17px}
+ .file{align-items:flex-start;flex-direction:column}.file-actions{width:100%}.pdf-link{flex:1;text-align:center}
+ .search-panel{grid-template-columns:1fr 1fr}.search-panel input{grid-column:1/-1}.search-clear{grid-column:1/-1}
+ .admin-grid{grid-template-columns:1fr}
 }
+@media(max-width:380px){.tool-btn{padding:8px;font-size:11px}.brand img{width:37px;height:37px}.brand-name{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
-    <img src="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg" alt="LabXplain">
-    <div><div class="brand-name">LabXplain</div><small>Medical Laboratory Library</small></div>
-  </div>
-  <nav class="top-links">
-    <a class="current" href="#home">الرئيسية</a>
-    <a href="#subjectsSection">المواد الدراسية</a>
-    <a href="#materialsSection">المحاضرات</a>
-    <a href="#adminSection">حسابي / الأدمن</a>
-  </nav>
-  <div class="top-user">🎓 طالب تحليلات</div>
+ <div class="brand">
+  <img src="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg" alt="LabXplain">
+  <div><div class="brand-name">LabXplain</div><small>Medical Laboratory Library</small></div>
+ </div>
+ <nav class="top-links">
+  <a class="current" href="#home" data-i18n="home">الرئيسية</a>
+  <a href="#subjectsSection" data-i18n="subjects">المواد الدراسية</a>
+  <a href="#materialsSection" data-i18n="lectures">المحاضرات</a>
+  <a href="#adminSection" data-i18n="account">حسابي / الأدمن</a>
+ </nav>
+ <div class="header-tools">
+  <button class="tool-btn" id="languageBtn" type="button">EN</button>
+  <button class="tool-btn" id="themeBtn" type="button" aria-label="تبديل المظهر">🌙</button>
+ </div>
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
-    <div class="side-title">القائمة الرئيسية</div>
-    <a class="side-link active" href="#home"><span class="side-icon">⌂</span> الرئيسية</a>
-    <a class="side-link" href="#subjectsSection"><span class="side-icon">▦</span> موادي</a>
-    <a class="side-link" href="#materialsSection"><span class="side-icon">▤</span> المحاضرات</a>
-    <a class="side-link" href="#materialsSection"><span class="side-icon">❔</span> بنك الأسئلة</a>
-    <a class="side-link" href="#adminSection"><span class="side-icon">♙</span> حسابي / الأدمن</a>
-    <div class="side-promo">
-      <div class="promo-icon">🎓📚</div>
-      <strong>رحلتك نحو التميز</strong>
-      <p>تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.</p>
+ <aside class="sidebar">
+  <div class="side-title" data-i18n="mainMenu">القائمة الرئيسية</div>
+  <a class="side-link active" href="#home"><span class="side-icon">⌂</span><span data-i18n="home">الرئيسية</span></a>
+  <a class="side-link" href="#subjectsSection"><span class="side-icon">▦</span><span data-i18n="mySubjects">موادي</span></a>
+  <a class="side-link" href="#materialsSection"><span class="side-icon">▤</span><span data-i18n="lectures">المحاضرات</span></a>
+  <a class="side-link" href="#materialsSection"><span class="side-icon">❔</span><span data-i18n="questionBank">بنك الأسئلة</span></a>
+  <a class="side-link" href="#adminSection"><span class="side-icon">♙</span><span data-i18n="account">حسابي / الأدمن</span></a>
+  <div class="side-promo"><div class="promo-icon">🎓📚</div><strong data-i18n="promoTitle">رحلتك نحو التميز</strong><p data-i18n="promoText">تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.</p></div>
+ </aside>
+
+ <main class="content" id="home">
+  <section class="hero"><div class="hero-content">
+   <h1 data-i18n="welcome">أهلاً بك في LabXplain 👋</h1>
+   <p data-i18n="heroText">مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
+   <span class="hero-badge">🔬 MEDICAL LABORATORY SCIENCES · Learn • Practice • Excel</span>
+  </div></section>
+
+  <section class="stats" aria-label="Library statistics">
+   <div class="stat"><div class="stat-icon">🏆</div><div><strong data-i18n="start">ابدأ</strong><span data-i18n="journey">رحلتك التعليمية</span></div></div>
+   <div class="stat"><div class="stat-icon">📄</div><div><strong id="materialCount">—</strong><span data-i18n="availableLectures">المحاضرات المتوفرة</span></div></div>
+   <div class="stat"><div class="stat-icon">📚</div><div><strong id="subjectCount">8</strong><span data-i18n="studySubjects">المواد الدراسية</span></div></div>
+   <div class="stat"><div class="stat-icon">📈</div><div><strong data-i18n="keepGoing">استمر</strong><span data-i18n="future">خطوة نحو مستقبل أفضل</span></div></div>
+  </section>
+
+  <section class="section" id="subjectsSection">
+   <div class="section-head"><div><h2><span>📚</span><span data-i18n="myStudySubjects">موادي الدراسية</span></h2><p data-i18n="chooseSubject">اختر المادة للوصول إلى محاضراتها وملفاتها.</p></div>
+    <button class="text-link" id="showAllBtn" type="button" data-i18n="showAll">عرض الكل ←</button>
+   </div>
+   <div class="subject-grid" id="subjects"></div>
+  </section>
+
+  <div class="study-grid">
+   <section class="section materials-section" id="materialsSection">
+    <div class="section-head"><div><h2 id="listTitle">📘 جميع المحاضرات</h2><p data-i18n="libraryFiles">المواد والملفات المضافة إلى المكتبة.</p></div>
+     <button class="text-link" id="clearFilterBtn" type="button" data-i18n="showEveryone">عرض الجميع</button>
     </div>
-  </aside>
-
-  <main class="content" id="home">
-    <section class="hero">
-      <div class="hero-content">
-        <h1>أهلاً بك في LabXplain 👋</h1>
-        <p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
-        <span class="hero-badge">🔬 MEDICAL LABORATORY SCIENCES · Learn • Practice • Excel</span>
-      </div>
-    </section>
-
-    <section class="stats" aria-label="إحصائيات المكتبة">
-      <div class="stat"><div class="stat-icon">🏆</div><div><strong>ابدأ</strong><span>رحلتك التعليمية</span></div></div>
-      <div class="stat"><div class="stat-icon">📄</div><div><strong id="materialCount">—</strong><span>المحاضرات المتوفرة</span></div></div>
-      <div class="stat"><div class="stat-icon">📚</div><div><strong id="subjectCount">8</strong><span>المواد الدراسية</span></div></div>
-      <div class="stat"><div class="stat-icon">📈</div><div><strong>استمر</strong><span>خطوة نحو مستقبل أفضل</span></div></div>
-    </section>
-
-    <section class="section" id="subjectsSection">
-      <div class="section-head">
-        <div><h2>📚 موادي الدراسية</h2><p>اختر المادة للوصول إلى محاضراتها وملفاتها.</p></div>
-        <button class="text-link" id="showAllBtn" type="button">عرض الكل ←</button>
-      </div>
-      <div class="subject-grid" id="subjects"></div>
-    </section>
-
-    <div class="study-grid">
-      <section class="section materials-section" id="materialsSection">
-        <div class="section-head">
-          <div><h2 id="listTitle">📘 جميع المحاضرات</h2><p>المواد والملفات المضافة إلى المكتبة.</p></div>
-          <button class="text-link" id="clearFilterBtn" type="button">عرض الجميع</button>
-        </div>
-        <div class="search-panel" role="search" aria-label="البحث عن المحاضرات">
-          <input id="materialSearch" type="search" placeholder="🔎 ابحث باسم المحاضرة أو المادة..." aria-label="ابحث عن محاضرة">
-          <select id="subjectFilter" aria-label="فلترة حسب المادة">
-            <option value="">كل المواد</option>
-            <option value="Parasitology">Parasitology</option>
-            <option value="Physiology">Physiology</option>
-            <option value="Bacteriology">Bacteriology</option>
-            <option value="Histology">Histology</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biostatistics">Biostatistics</option>
-            <option value="Computer application">Computer application</option>
-            <option value="MCQs file">MCQs file</option>
-          </select>
-          <button class="search-clear" id="resetSearchBtn" type="button">مسح البحث</button>
-        </div>
-        <p class="search-meta" id="searchMeta" aria-live="polite">جاري تحميل النتائج...</p>
-        <div id="materials" class="materials-list">جاري تحميل المحاضرات...</div>
-      </section>
-
-      <section class="section schedule">
-        <div class="section-head"><div><h2>🗓️ مساحة دراستك</h2><p>نظّم مراجعتك القادمة.</p></div></div>
-        <div class="schedule-item"><div class="date-chip">01<small>ابدأ</small></div><div><strong>اختر المادة</strong><p>حدد المادة التي تريد دراستها.</p></div></div>
-        <div class="schedule-item"><div class="date-chip">02<small>راجع</small></div><div><strong>افتح المحاضرة</strong><p>اقرأ ملف PDF ودوّن ملاحظاتك.</p></div></div>
-        <div class="schedule-item"><div class="date-chip">03<small>اختبر</small></div><div><strong>ثبّت معلوماتك</strong><p>راجع الأسئلة والملخصات المتوفرة.</p></div></div>
-        <p class="schedule-note">هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.</p>
-      </section>
+    <div class="search-panel" role="search">
+     <input id="materialSearch" type="search" placeholder="🔎 ابحث باسم المحاضرة أو المادة..." aria-label="Search lectures">
+     <select id="subjectFilter" aria-label="Filter by subject"><option value="" data-i18n="allSubjects">كل المواد</option></select>
+     <button class="search-clear" id="resetSearchBtn" type="button" data-i18n="clearSearch">مسح البحث</button>
     </div>
+    <p class="search-meta" id="searchMeta" aria-live="polite">جاري تحميل النتائج...</p>
+    <div id="materials" class="materials-list">جاري تحميل المحاضرات...</div>
+   </section>
 
-    <section class="section admin-section" id="adminSection">
-      <div class="section-head"><div><h2>🔐 دخول الأدمن</h2><p>إدارة محتوى المكتبة وإضافة المحاضرات.</p></div></div>
-      <div id="loginArea">
-        <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
-        <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-        <button id="loginBtn" class="primary-btn" type="button">تسجيل الدخول</button>
-        <p class="note">هذه المنطقة مخصصة لإدارة المكتبة.</p>
-      </div>
-      <div id="adminArea" class="hidden">
-        <div class="admin-label">ADMIN PANEL</div>
-        <h3>إضافة محاضرة جديدة</h3>
-        <input id="title" placeholder="عنوان المحاضرة">
-        <select id="subjectSelect">
-          <option value="Parasitology">Parasitology</option>
-          <option value="Physiology">Physiology</option>
-          <option value="Bacteriology">Bacteriology</option>
-          <option value="Histology">Histology</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Biostatistics">Biostatistics</option>
-          <option value="Computer application">Computer application</option>
-          <option value="MCQs file">MCQs file</option>
-        </select>
-        <input id="pdfFile" type="file" accept="application/pdf">
-        <button id="uploadBtn" class="primary-btn" type="button">رفع المحاضرة</button>
-        <button id="logoutBtn" class="secondary-btn" type="button">تسجيل الخروج</button>
-        <p id="adminMessage" class="note"></p>
-      </div>
-    </section>
-  </main>
+   <section class="section schedule">
+    <div class="section-head"><div><h2><span>🗓️</span><span data-i18n="studySpace">مساحة دراستك</span></h2><p data-i18n="organizeStudy">نظّم مراجعتك القادمة.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">01<small data-i18n="startVerb">ابدأ</small></div><div><strong data-i18n="chooseLesson">اختر المادة</strong><p data-i18n="chooseLessonDesc">حدد المادة التي تريد دراستها.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">02<small data-i18n="review">راجع</small></div><div><strong data-i18n="openLecture">افتح المحاضرة</strong><p data-i18n="openLectureDesc">اقرأ ملف PDF ودوّن ملاحظاتك.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">03<small data-i18n="learn">تعلم</small></div><div><strong data-i18n="strengthen">ثبّت معلوماتك</strong><p data-i18n="strengthenDesc">راجع الأسئلة والملخصات المتوفرة.</p></div></div>
+    <p class="schedule-note" data-i18n="scheduleNote">هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.</p>
+   </section>
+  </div>
+
+  <section class="section admin-section" id="adminSection">
+   <div class="section-head"><div><h2><span>🔐</span><span data-i18n="adminLogin">دخول الأدمن</span></h2><p data-i18n="adminDesc">إدارة محتوى المكتبة وإضافة المحاضرات.</p></div></div>
+   <div id="loginArea">
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="loginBtn" class="primary-btn" type="button" data-i18n="login">تسجيل الدخول</button>
+    <p class="note" data-i18n="adminOnly">هذه المنطقة مخصصة لإدارة المكتبة.</p>
+   </div>
+   <div id="adminArea" class="hidden">
+    <div class="admin-label">ADMIN PANEL</div>
+    <h3 data-i18n="addLecture">إضافة محاضرة جديدة</h3>
+    <input id="title" placeholder="عنوان المحاضرة">
+    <select id="subjectSelect"></select>
+    <div class="admin-grid">
+     <select id="stageSelect" aria-label="Stage"><option value="الثانية">المرحلة الثانية</option></select>
+     <select id="semesterSelect" aria-label="Semester"><option value="الأول">الفصل الدراسي الأول</option></select>
+     <select id="typeSelect" aria-label="Lecture type"><option value="نظري">نظري</option></select>
+    </div>
+    <p class="note" data-i18n="fixedCategory">التصنيف المعتمد: المرحلة الثانية · الفصل الدراسي الأول · نظري.</p>
+    <input id="pdfFile" type="file" accept="application/pdf">
+    <button id="uploadBtn" class="primary-btn" type="button" data-i18n="uploadLecture">رفع المحاضرة</button>
+    <button id="logoutBtn" class="secondary-btn" type="button" data-i18n="logout">تسجيل الخروج</button>
+    <p id="adminMessage" class="note"></p>
+   </div>
+  </section>
+ </main>
 </div>
 
 <footer>
-  <strong>LabXplain | Medical Laboratory Library</strong>
-  <p class="footer-desc">A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.</p>
-  <div>Designed &amp; Developed by Mustafa Ziad</div>
-  <div class="footer-links">
-    <a href="https://t.me/isosafawi" target="_blank" rel="noopener">Telegram: @isosafawi</a>
-    <a href="https://instagram.com/isusafawi" target="_blank" rel="noopener">Instagram: @isusafawi</a>
-    <span>WhatsApp: zct0</span>
-  </div>
-  <div class="footer-copy">© 2026 LabXplain. All Rights Reserved.</div>
+ <strong>LabXplain | Medical Laboratory Library</strong>
+ <p class="footer-desc" data-i18n="footerDesc">A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.</p>
+ <div data-i18n="developer">Designed &amp; Developed by Mustafa Ziad</div>
+ <div class="footer-links">
+  <a href="https://t.me/isosafawi" target="_blank" rel="noopener">Telegram: @isosafawi</a>
+  <a href="https://instagram.com/isusafawi" target="_blank" rel="noopener">Instagram: @isusafawi</a>
+  <span>WhatsApp: zct0</span>
+ </div>
+ <div class="footer-copy">© 2026 LabXplain. All Rights Reserved.</div>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const subjects = [
-  {name:"Parasitology",icon:"🦠"},
-  {name:"Physiology",icon:"💓"},
-  {name:"Bacteriology",icon:"🧫"},
-  {name:"Histology",icon:"🔬"},
-  {name:"Chemistry",icon:"⚗️"},
-  {name:"Biostatistics",icon:"📊"},
-  {name:"Computer application",icon:"💻"},
-  {name:"MCQs file",icon:"📝"}
+ {name:"Parasitology",icon:"🦠",ar:"الطفيليات"},
+ {name:"Physiology",icon:"💓",ar:"الفسلجة"},
+ {name:"Bacteriology",icon:"🧫",ar:"البكتيريا"},
+ {name:"Histology",icon:"🔬",ar:"الأنسجة"},
+ {name:"Chemistry",icon:"⚗️",ar:"الكيمياء"},
+ {name:"Biostatistics",icon:"📊",ar:"الإحصاء الحيوي"},
+ {name:"Computer application",icon:"💻",ar:"تطبيقات الحاسوب"},
+ {name:"MCQs file",icon:"📝",ar:"ملفات MCQ"}
 ];
+const translations = {
+ ar:{
+  home:"الرئيسية",subjects:"المواد الدراسية",lectures:"المحاضرات",account:"حسابي / الأدمن",mainMenu:"القائمة الرئيسية",mySubjects:"موادي",questionBank:"بنك الأسئلة",
+  promoTitle:"رحلتك نحو التميز",promoText:"تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.",welcome:"أهلاً بك في LabXplain 👋",heroText:"مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية",
+  start:"ابدأ",journey:"رحلتك التعليمية",availableLectures:"المحاضرات المتوفرة",studySubjects:"المواد الدراسية",keepGoing:"استمر",future:"خطوة نحو مستقبل أفضل",
+  myStudySubjects:"موادي الدراسية",chooseSubject:"اختر المادة للوصول إلى محاضراتها وملفاتها.",showAll:"عرض الكل ←",showEveryone:"عرض الجميع",libraryFiles:"المواد والملفات المضافة إلى المكتبة.",
+  allSubjects:"كل المواد",clearSearch:"مسح البحث",studySpace:"مساحة دراستك",organizeStudy:"نظّم مراجعتك القادمة.",startVerb:"ابدأ",chooseLesson:"اختر المادة",chooseLessonDesc:"حدد المادة التي تريد دراستها.",
+  review:"راجع",openLecture:"افتح المحاضرة",openLectureDesc:"اقرأ ملف PDF ودوّن ملاحظاتك.",learn:"تعلم",strengthen:"ثبّت معلوماتك",strengthenDesc:"راجع الأسئلة والملخصات المتوفرة.",
+  scheduleNote:"هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.",adminLogin:"دخول الأدمن",adminDesc:"إدارة محتوى المكتبة وإضافة المحاضرات.",login:"تسجيل الدخول",adminOnly:"هذه المنطقة مخصصة لإدارة المكتبة.",
+  addLecture:"إضافة محاضرة جديدة",fixedCategory:"التصنيف المعتمد: المرحلة الثانية · الفصل الدراسي الأول · نظري.",uploadLecture:"رفع المحاضرة",logout:"تسجيل الخروج",
+  searchPlaceholder:"🔎 ابحث باسم المحاضرة أو المادة...",allLectures:"📘 جميع المحاضرات",lecturesFor:"📘 محاضرات",loading:"جاري تحميل المحاضرات...",loadingResults:"جاري تحميل النتائج...",
+  resultCount:(shown,total)=>`عرض ${shown} من أصل ${total} محاضرة`,noResults:"🔎 لم نعثر على نتائج مطابقة. جرّب تغيير كلمات البحث أو الفلتر.",noLectures:"📂 لا توجد محاضرات مضافة حالياً.",
+  viewPdf:"⬇ عرض / تحميل PDF",delete:"حذف",stage:"المرحلة الثانية",semester:"الفصل الدراسي الأول",type:"نظري",lectureCount:n=>`${n} محاضرة`,
+  loginFail:"فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.",enterTitle:"اكتب عنوان المحاضرة واختر ملف PDF.",pdfOnly:"يرجى اختيار ملف PDF فقط.",uploading:"جاري رفع الملف...",
+  uploadFail:"فشل رفع الملف: ",insertFail:"تم رفع الملف لكن تعذرت إضافة بياناته: ",uploadSuccess:"تمت إضافة المحاضرة بنجاح.",deleteConfirm:"هل تريد حذف هذه المحاضرة نهائياً؟",
+  deleteFileFail:"تعذر حذف الملف: ",deleteRowFail:"تم حذف الملف لكن تعذر حذف بياناته.",loadFail:"تعذر تحميل المحاضرات. حاول تحديث الصفحة.",
+  footerDesc:"A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.",
+  developer:"Designed & Developed by Mustafa Ziad",materials:"المحاضرات"
+ },
+ en:{
+  home:"Home",subjects:"Subjects",lectures:"Lectures",account:"Account / Admin",mainMenu:"MAIN MENU",mySubjects:"My Subjects",questionBank:"Question Bank",
+  promoTitle:"Your Journey to Excellence",promoText:"Learn, review, and develop your scientific skills with LabXplain.",welcome:"Welcome to LabXplain 👋",heroText:"Your learning library for Medical Laboratory Techniques students",
+  start:"Start",journey:"Your learning journey",availableLectures:"Available lectures",studySubjects:"Study subjects",keepGoing:"Keep going",future:"A step toward a better future",
+  myStudySubjects:"My Study Subjects",chooseSubject:"Choose a subject to access its lectures and files.",showAll:"Show all ←",showEveryone:"Show all",libraryFiles:"Materials and files added to the library.",
+  allSubjects:"All subjects",clearSearch:"Clear search",studySpace:"Your Study Space",organizeStudy:"Organize your next review.",startVerb:"START",chooseLesson:"Choose a subject",chooseLessonDesc:"Select the subject you want to study.",
+  review:"REVIEW",openLecture:"Open a lecture",openLectureDesc:"Read the PDF and take your notes.",learn:"LEARN",strengthen:"Strengthen your knowledge",strengthenDesc:"Review available questions and summaries.",
+  scheduleNote:"This is a study guide, not an official exam schedule.",adminLogin:"Admin Login",adminDesc:"Manage library content and add lectures.",login:"Sign in",adminOnly:"This area is reserved for library management.",
+  addLecture:"Add a New Lecture",fixedCategory:"Assigned category: Second Stage · First Semester · Theoretical.",uploadLecture:"Upload Lecture",logout:"Sign out",
+  searchPlaceholder:"🔎 Search by lecture or subject name...",allLectures:"📘 All Lectures",lecturesFor:"📘 Lectures:",loading:"Loading lectures...",loadingResults:"Loading results...",
+  resultCount:(shown,total)=>`Showing ${shown} of ${total} lectures`,noResults:"🔎 No matching results. Try changing your search or filter.",noLectures:"📂 No lectures have been added yet.",
+  viewPdf:"⬇ View / Download PDF",delete:"Delete",stage:"Second Stage",semester:"First Semester",type:"Theoretical",lectureCount:n=>`${n} lectures`,
+  loginFail:"Sign-in failed. Check your email and password.",enterTitle:"Enter a lecture title and choose a PDF file.",pdfOnly:"Please select a PDF file only.",uploading:"Uploading file...",
+  uploadFail:"Upload failed: ",insertFail:"File uploaded, but its details could not be saved: ",uploadSuccess:"Lecture added successfully.",deleteConfirm:"Are you sure you want to permanently delete this lecture?",
+  deleteFileFail:"Could not delete file: ",deleteRowFail:"File deleted, but its database record could not be deleted.",loadFail:"Could not load lectures. Please refresh the page.",
+  footerDesc:"A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.",
+  developer:"Designed & Developed by Mustafa Ziad",materials:"Lectures"
+ }
+};
+let currentLang = localStorage.getItem("labxplain-language") || "ar";
+let currentTheme = localStorage.getItem("labxplain-theme") || "light";
 let selectedSubject = "";
 let allMaterials = [];
-const subjectsBox = document.getElementById("subjects");
+const $ = id => document.getElementById(id);
+const t = key => translations[currentLang][key];
 
-subjects.forEach(subject => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "subject";
-  btn.innerHTML = `<span class="subject-icon">${subject.icon}</span><strong></strong><small>محاضرات + ملفات</small><span class="arrow">←</span>`;
-  btn.querySelector("strong").textContent = subject.name;
-  btn.addEventListener("click", () => {
-    selectedSubject = subject.name;
-    document.getElementById("subjectFilter").value = subject.name;
-    document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
-    btn.classList.add("active");
-    renderMaterials();
-    document.getElementById("materialsSection").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  subjectsBox.appendChild(btn);
-});
-
-document.getElementById("showAllBtn").addEventListener("click", clearFilter);
-document.getElementById("clearFilterBtn").addEventListener("click", clearFilter);
-document.getElementById("materialSearch").addEventListener("input", renderMaterials);
-document.getElementById("subjectFilter").addEventListener("change", event => {
-  selectedSubject = event.target.value;
-  document.querySelectorAll(".subject").forEach(x => x.classList.toggle("active", x.querySelector("strong").textContent === selectedSubject && !!selectedSubject));
-  renderMaterials();
-});
-document.getElementById("resetSearchBtn").addEventListener("click", () => {
-  document.getElementById("materialSearch").value = "";
-  document.getElementById("subjectFilter").value = "";
-  clearFilter();
-});
-function clearFilter(){
-  selectedSubject = "";
-  document.getElementById("subjectFilter").value = "";
-  document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
-  renderMaterials();
+function applyTheme(){
+ document.documentElement.dataset.theme = currentTheme;
+ $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
+ $("themeBtn").setAttribute("aria-label",currentLang === "ar" ? "تبديل المظهر" : "Toggle theme");
 }
+function applyLanguage(){
+ const isArabic = currentLang === "ar";
+ document.documentElement.lang = currentLang;
+ document.documentElement.dir = isArabic ? "rtl" : "ltr";
+ $("languageBtn").textContent = isArabic ? "EN" : "عربي";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key = el.dataset.i18n;
+  if(translations[currentLang][key] !== undefined) el.textContent = translations[currentLang][key];
+ });
+ $("materialSearch").placeholder = t("searchPlaceholder");
+ $("email").placeholder = isArabic ? "البريد الإلكتروني" : "Email address";
+ $("password").placeholder = isArabic ? "كلمة المرور" : "Password";
+ $("title").placeholder = isArabic ? "عنوان المحاضرة" : "Lecture title";
+ $("listTitle").textContent = selectedSubject ? `${t("lecturesFor")} ${subjectDisplay(selectedSubject)}` : t("allLectures");
+ buildSubjectFilter();
+ renderSubjects();
+ renderMaterials();
+ applyTheme();
+}
+function subjectDisplay(name){
+ const item = subjects.find(s=>s.name===name);
+ return currentLang === "ar" && item ? item.ar : name;
+}
+function buildSubjectFilter(){
+ const select = $("subjectFilter");
+ const oldValue = select.value;
+ select.replaceChildren();
+ const all = document.createElement("option");all.value="";all.textContent=t("allSubjects");select.appendChild(all);
+ subjects.forEach(s=>{const op=document.createElement("option");op.value=s.name;op.textContent=subjectDisplay(s.name);select.appendChild(op);});
+ select.value = oldValue;
+ const adminSelect = $("subjectSelect");
+ const adminValue = adminSelect.value;
+ adminSelect.replaceChildren();
+ subjects.forEach(s=>{const op=document.createElement("option");op.value=s.name;op.textContent=subjectDisplay(s.name);adminSelect.appendChild(op);});
+ adminSelect.value = adminValue || subjects[0].name;
+}
+function renderSubjects(){
+ const box=$("subjects");box.replaceChildren();
+ subjects.forEach(subject=>{
+  const count=allMaterials.filter(item=>item.subject===subject.name).length;
+  const btn=document.createElement("button");btn.type="button";btn.className="subject"+(selectedSubject===subject.name?" active":"");
+  const icon=document.createElement("span");icon.className="subject-icon";icon.textContent=subject.icon;
+  const name=document.createElement("strong");name.textContent=subjectDisplay(subject.name);
+  const small=document.createElement("small");small.textContent=currentLang==="ar"?"محاضرات + ملفات":"Lectures + files";
+  const counter=document.createElement("span");counter.className="subject-count";counter.textContent=t("lectureCount")(count);
+  const arrow=document.createElement("span");arrow.className="arrow";arrow.textContent=currentLang==="ar"?"←":"→";
+  btn.append(icon,name,small,counter,arrow);
+  btn.addEventListener("click",()=>{
+   selectedSubject=subject.name;$("subjectFilter").value=subject.name;renderSubjects();renderMaterials();
+   $("materialsSection").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  box.appendChild(btn);
+ });
+}
+function clearFilter(){
+ selectedSubject="";$("subjectFilter").value="";document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));renderMaterials();renderSubjects();
+}
+$("showAllBtn").addEventListener("click",clearFilter);
+$("clearFilterBtn").addEventListener("click",clearFilter);
+$("materialSearch").addEventListener("input",renderMaterials);
+$("subjectFilter").addEventListener("change",event=>{selectedSubject=event.target.value;renderSubjects();renderMaterials();});
+$("resetSearchBtn").addEventListener("click",()=>{$("materialSearch").value="";$("subjectFilter").value="";clearFilter();});
+$("themeBtn").addEventListener("click",()=>{currentTheme=currentTheme==="dark"?"light":"dark";localStorage.setItem("labxplain-theme",currentTheme);applyTheme();});
+$("languageBtn").addEventListener("click",()=>{currentLang=currentLang==="ar"?"en":"ar";localStorage.setItem("labxplain-language",currentLang);applyLanguage();});
 
 async function loadMaterials(){
-  const container = document.getElementById("materials");
-  const heading = document.getElementById("listTitle");
-  heading.textContent = selectedSubject ? "📘 محاضرات " + selectedSubject : "📘 جميع المحاضرات";
-  container.textContent = "جاري تحميل المحاضرات...";
-  // Fetch the full catalogue once; search and subject filters are applied locally.
-  const {data,error} = await db.from("materials").select("*").order("created_at",{ascending:false});
-  if(error){
-    container.textContent = "تعذر تحميل المحاضرات. حاول تحديث الصفحة.";
-    return;
-  }
-  allMaterials = data || [];
-  document.getElementById("materialCount").textContent = allMaterials.length;
-  renderMaterials();
+ const container=$("materials");container.textContent=t("loading");
+ // Keep the existing materials query and storage paths intact; filters are local.
+ const {data,error}=await db.from("materials").select("*").order("created_at",{ascending:false});
+ if(error){container.textContent=t("loadFail");console.error(error);return;}
+ allMaterials=data||[];
+ $("materialCount").textContent=allMaterials.length;
+ renderSubjects();
+ renderMaterials();
 }
-
 function renderMaterials(){
-  const container = document.getElementById("materials");
-  const heading = document.getElementById("listTitle");
-  const searchTerm = document.getElementById("materialSearch").value.trim().toLocaleLowerCase();
-  const subjectFilter = document.getElementById("subjectFilter").value;
-  const activeSubject = subjectFilter || selectedSubject;
-  heading.textContent = activeSubject ? "📘 محاضرات " + activeSubject : "📘 جميع المحاضرات";
-  const filtered = allMaterials.filter(item => {
-    const matchesSubject = !activeSubject || item.subject === activeSubject;
-    const searchable = [item.title,item.subject,item.file_name].filter(Boolean).join(" ").toLocaleLowerCase();
-    return matchesSubject && (!searchTerm || searchable.includes(searchTerm));
-  });
-  document.getElementById("searchMeta").textContent = `عرض ${filtered.length} من أصل ${allMaterials.length} محاضرة`;
-  container.replaceChildren();
-  if(filtered.length === 0){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = searchTerm || activeSubject ? "🔎 لم نعثر على نتائج مطابقة. جرّب تغيير كلمات البحث أو الفلتر." : "📂 لا توجد محاضرات مضافة حالياً.";
-    container.appendChild(empty);
-    return;
-  }
-  const isAdmin = !document.getElementById("adminArea").classList.contains("hidden");
-  filtered.forEach(item => {
-    const box = document.createElement("div");
-    box.className = "file";
-    const info = document.createElement("div");
-    info.className = "file-info";
-    const name = document.createElement("strong");
-    name.textContent = "📄 " + item.title;
-    const details = document.createElement("small");
-    details.textContent = item.subject;
-    info.append(name,details);
-    const actions = document.createElement("div");
-    actions.className = "file-actions";
-    const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(item.file_path);
-    const link = document.createElement("a");
-    link.className = "pdf-link";
-    link.href = urlData.publicUrl;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "⬇ عرض / تحميل PDF";
-    actions.appendChild(link);
-    if(isAdmin){
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "danger";
-      del.textContent = "حذف";
-      del.addEventListener("click", () => deleteMaterial(item));
-      actions.appendChild(del);
-    }
-    box.append(info,actions);
-    container.appendChild(box);
-  });
+ const container=$("materials");
+ if(!container)return;
+ const heading=$("listTitle");
+ const searchTerm=$("materialSearch").value.trim().toLocaleLowerCase();
+ const subjectFilter=$("subjectFilter").value;
+ const activeSubject=subjectFilter||selectedSubject;
+ heading.textContent=activeSubject?`${t("lecturesFor")} ${subjectDisplay(activeSubject)}`:t("allLectures");
+ const filtered=allMaterials.filter(item=>{
+  const matchesSubject=!activeSubject||item.subject===activeSubject;
+  const searchable=[item.title,item.subject,item.file_name].filter(Boolean).join(" ").toLocaleLowerCase();
+  return matchesSubject&&(!searchTerm||searchable.includes(searchTerm));
+ });
+ $("searchMeta").textContent=t("resultCount")(filtered.length,allMaterials.length);
+ container.replaceChildren();
+ if(filtered.length===0){
+  const empty=document.createElement("div");empty.className="empty";
+  empty.textContent=searchTerm||activeSubject?t("noResults"):t("noLectures");container.appendChild(empty);return;
+ }
+ const isAdmin=!$("adminArea").classList.contains("hidden");
+ filtered.forEach(item=>{
+  const box=document.createElement("div");box.className="file";
+  const info=document.createElement("div");info.className="file-info";
+  const name=document.createElement("strong");name.textContent="📄 "+item.title;
+  const details=document.createElement("small");details.textContent=subjectDisplay(item.subject);
+  const tags=document.createElement("div");tags.className="file-tags";
+  const stage=document.createElement("span");stage.className="tag";stage.textContent=currentLang==="ar"?"المرحلة: الثانية":"Stage: Second";
+  const semester=document.createElement("span");semester.className="tag";semester.textContent=currentLang==="ar"?"الفصل: الأول":"Semester: First";
+  const type=document.createElement("span");type.className="tag";type.textContent=currentLang==="ar"?"النوع: نظري":"Type: Theoretical";
+  tags.append(stage,semester,type);info.append(name,details,tags);
+  const actions=document.createElement("div");actions.className="file-actions";
+  const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(item.file_path);
+  const link=document.createElement("a");link.className="pdf-link";link.href=urlData.publicUrl;link.target="_blank";link.rel="noopener";link.textContent=t("viewPdf");actions.appendChild(link);
+  if(isAdmin){const del=document.createElement("button");del.type="button";del.className="danger";del.textContent=t("delete");del.addEventListener("click",()=>deleteMaterial(item));actions.appendChild(del);}
+  box.append(info,actions);container.appendChild(box);
+ });
 }
 
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const {error} = await db.auth.signInWithPassword({email,password});
-  if(error){alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");return;}
-  await checkSession();
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();const password=$("password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){alert(t("loginFail"));return;}await checkSession();
 });
-
 async function checkSession(){
-  const {data} = await db.auth.getSession();
-  const loggedIn = !!data.session;
-  document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
-  document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
-  await loadMaterials();
+ const {data}=await db.auth.getSession();const loggedIn=!!data.session;
+ $("loginArea").classList.toggle("hidden",loggedIn);$("adminArea").classList.toggle("hidden",!loggedIn);
+ await loadMaterials();
 }
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();await checkSession();});
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-  await checkSession();
+$("uploadBtn").addEventListener("click",async()=>{
+ const title=$("title").value.trim();const subject=$("subjectSelect").value;const file=$("pdfFile").files[0];const message=$("adminMessage");
+ if(!title||!file){message.textContent=t("enterTitle");return;}
+ if(file.type!=="application/pdf"){message.textContent=t("pdfOnly");return;}
+ const safeName=file.name.replace(/[^a-zA-Z0-9.-]/g,"");
+ const path=subject+"/"+Date.now()+"-"+safeName;
+ message.textContent=t("uploading");
+ const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
+ if(uploadError){message.textContent=t("uploadFail")+uploadError.message;return;}
+ const {error:insertError}=await db.from("materials").insert({
+  title,subject,file_name:file.name,file_path:path,
+  stage:"الثانية",semester:"الأول",lecture_type:"نظري"
+ });
+ if(insertError){
+  await db.storage.from(BUCKET).remove([path]);
+  message.textContent=t("insertFail")+insertError.message;return;
+ }
+ message.textContent=t("uploadSuccess");$("title").value="";$("pdfFile").value="";await loadMaterials();
 });
-
-document.getElementById("uploadBtn").addEventListener("click", async () => {
-  const title = document.getElementById("title").value.trim();
-  const subject = document.getElementById("subjectSelect").value;
-  const file = document.getElementById("pdfFile").files[0];
-  const message = document.getElementById("adminMessage");
-  if(!title || !file){message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";return;}
-  if(file.type !== "application/pdf"){message.textContent = "يرجى اختيار ملف PDF فقط.";return;}
-  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g,"");
-  const path = subject + "/" + Date.now() + "-" + safeName;
-  message.textContent = "جاري رفع الملف...";
-  const {error:uploadError} = await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
-  if(uploadError){message.textContent = "فشل رفع الملف: " + uploadError.message;return;}
-  const {error:insertError} = await db.from("materials").insert({title,subject,file_name:file.name,file_path:path});
-  if(insertError){
-    await db.storage.from(BUCKET).remove([path]);
-    message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
-    return;
-  }
-  message.textContent = "تمت إضافة المحاضرة بنجاح.";
-  document.getElementById("title").value = "";
-  document.getElementById("pdfFile").value = "";
-  await loadMaterials();
-});
-
 async function deleteMaterial(item){
-  if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
-  const {error:fileError} = await db.storage.from(BUCKET).remove([item.file_path]);
-  if(fileError){alert("تعذر حذف الملف: " + fileError.message);return;}
-  const {error:rowError} = await db.from("materials").delete().eq("id",item.id);
-  if(rowError){alert("تم حذف الملف لكن تعذر حذف بياناته.");return;}
-  await loadMaterials();
+ if(!confirm(t("deleteConfirm")))return;
+ const {error:fileError}=await db.storage.from(BUCKET).remove([item.file_path]);
+ if(fileError){alert(t("deleteFileFail")+fileError.message);return;}
+ const {error:rowError}=await db.from("materials").delete().eq("id",item.id);
+ if(rowError){alert(t("deleteRowFail"));return;}
+ await loadMaterials();
 }
 
-/* Ripple animation at the exact click point; existing actions remain unchanged. */
-document.addEventListener("click", event => {
-  const control = event.target.closest("button, .pdf-link");
-  if(!control) return;
-  const rect = control.getBoundingClientRect();
-  const size = Math.max(rect.width,rect.height) * 2;
-  const ripple = document.createElement("span");
-  ripple.className = "ripple";
-  ripple.style.width = size + "px";
-  ripple.style.height = size + "px";
-  ripple.style.left = (event.clientX - rect.left - size/2) + "px";
-  ripple.style.top = (event.clientY - rect.top - size/2) + "px";
-  const old = control.querySelector(".ripple");
-  if(old) old.remove();
-  control.appendChild(ripple);
-  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+/* Small click ripple effect */
+document.addEventListener("click",event=>{
+ const control=event.target.closest("button,.pdf-link");if(!control)return;
+ const rect=control.getBoundingClientRect();const size=Math.max(rect.width,rect.height)*2;
+ const ripple=document.createElement("span");ripple.className="ripple";ripple.style.width=size+"px";ripple.style.height=size+"px";
+ ripple.style.left=(event.clientX-rect.left-size/2)+"px";ripple.style.top=(event.clientY-rect.top-size/2)+"px";
+ const old=control.querySelector(".ripple");if(old)old.remove();control.appendChild(ripple);
+ ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
 });
 
-db.auth.onAuthStateChange(() => {setTimeout(checkSession,0);});
+applyLanguage();
+applyTheme();
+db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0);});
 checkSession();
 </script>
 </body>
