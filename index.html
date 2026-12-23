@@ -3,885 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10233F">
-<meta name="description" content="LabXplain - Medical Laboratory Library">
+<meta name="theme-color" content="#09264B">
+<meta name="description" content="LabXplain - Medical Laboratory Learning Library">
 <link rel="icon" type="image/jpeg" href="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg">
-<title>LabXplain | Medical Laboratory Library</title>
+<title>LabXplain | منصتك التعليمية</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{
-  --navy:#10233F;
-  --navy2:#183657;
-  --blue:#315D8A;
-  --bg:#F3F6FA;
-  --white:#FFFFFF;
-  --text:#1C2D42;
-  --muted:#758398;
-  --border:#E1E8F0;
-  --danger:#C74747;
-  --success:#23866B;
+  --navy:#40206F;--navy2:#5B3194;--blue:#8654C7;--sky:#F4ECFF;
+  --bg:#FBF8FF;--white:#fff;--text:#33234A;--muted:#887B9B;
+  --border:#E9DFF5;--gold:#FFC928;--danger:#C74747;--success:#23866B;
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,Tahoma,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-
-header{
-  background:linear-gradient(135deg,#10233F,#1B3B5F);
-  color:white;
-  text-align:center;
-  padding:45px 18px 38px;
-  position:relative;
-  overflow:hidden;
-}
-
-header:before,
-header:after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:50%;
-  pointer-events:none;
-}
-
-header:before{
-  width:300px;
-  height:300px;
-  top:-210px;
-  right:-80px;
-}
-
-header:after{
-  width:260px;
-  height:260px;
-  bottom:-205px;
-  left:-65px;
-}
-
-.header-content{
-  position:relative;
-  z-index:1;
-}
-
-.logo{
-  width:82px;
-  height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  margin:0 auto 15px;
-  background:#FFFFFF;
-  border-radius:20px;
-  padding:5px;
-  box-shadow:0 8px 25px rgba(0,0,0,.18);
-  overflow:hidden;
-}
-
-.logo img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-
-header h1{
-  margin:0;
-  font-size:clamp(32px,7vw,44px);
-  font-weight:900;
-  letter-spacing:.5px;
-}
-
-header p{
-  color:#D7E2EF;
-  font-size:14px;
-  line-height:1.9;
-  margin:12px 0;
-}
-
-.header-label{
-  display:inline-block;
-  margin-top:8px;
-  padding:7px 16px;
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:30px;
-  color:#E6EDF5;
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-main{
-  max-width:1050px;
-  margin:30px auto;
-  padding:0 18px;
-}
-
-.panel{
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:24px;
-  margin-bottom:22px;
-  box-shadow:0 5px 20px rgba(16,35,63,.035);
-}
-
-h2{
-  color:var(--navy);
-  font-size:20px;
-  margin:0 0 22px;
-  padding-bottom:15px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-h2:after{
-  content:"";
-  width:32px;
-  height:3px;
-  background:#527BA5;
-  margin-right:auto;
-  border-radius:5px;
-}
-
-.section-description{
-  color:var(--muted);
-  font-size:13px;
-  margin-top:-12px;
-  margin-bottom:20px;
-  line-height:1.8;
-}
-
-.subjects{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:14px;
-}
-
-.subject{
-  width:100%;
-  min-height:90px;
-  background:#FFFFFF;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:17px 12px;
-  text-align:right;
-  cursor:pointer;
-  color:var(--navy);
-  font-weight:bold;
-  font-size:14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .2s ease;
-}
-
-.subject:after{
-  content:"›";
-  direction:ltr;
-  font-size:25px;
-  color:#8A9DB3;
-  line-height:1;
-}
-
-.subject:hover{
-  border-color:#8DA8C5;
-  background:#F7FAFD;
-}
-
-.subject.active{
-  background:linear-gradient(135deg,#10233F,#244B73);
-  border-color:#244B73;
-  color:white;
-  box-shadow:0 6px 17px rgba(16,35,63,.18);
-}
-
-.subject.active:after{color:white}
-
-.file{
-  padding:17px;
-  border:1px solid var(--border);
-  background:#FFFFFF;
-  border-radius:11px;
-  margin:12px 0;
-  display:flex;
-  gap:13px;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  transition:border-color .22s ease,background .22s ease,box-shadow .22s ease,transform .2s ease;
-}
-
-.file:hover{
-  border-color:#A9BDD2;
-  background:#FBFCFE;
-  box-shadow:0 5px 14px rgba(16,35,63,.055);
-  transform:translateY(-1px);
-}
-
-.file strong{
-  color:var(--navy);
-  font-size:15px;
-  line-height:1.8;
-}
-
-.file small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:12px;
-}
-
-.file a{
-  color:white;
-  font-weight:bold;
-  text-decoration:none;
-  background:var(--navy);
-  padding:10px 15px;
-  border-radius:8px;
-  font-size:13px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  transition:background .22s ease,box-shadow .22s ease,transform .18s ease;
-}
-
-.file a:hover{
-  background:var(--navy2);
-}
-
-input,select,button{
-  width:100%;
-  padding:13px 14px;
-  margin:8px 0;
-  border:1px solid var(--border);
-  border-radius:9px;
-  font-size:14px;
-  font-family:inherit;
-  outline:none;
-}
-
-input,select{
-  background:#FFFFFF;
-  color:var(--text);
-  transition:border-color .2s,box-shadow .2s;
-}
-
-input::placeholder{color:#98A3B2}
-
-input:focus,select:focus{
-  border-color:#547CA6;
-  box-shadow:0 0 0 3px rgba(49,93,138,.08);
-}
-
-input[type="file"]{color:var(--muted)}
-
-input[type="file"]::file-selector-button{
-  background:#EAF0F7;
-  color:var(--navy);
-  border:0;
-  padding:8px 12px;
-  border-radius:6px;
-  margin-left:10px;
-  cursor:pointer;
-  transition:background .2s ease,transform .18s ease;
-}
-
-input[type="file"]::file-selector-button:hover{
-  background:#DCE7F2;
-}
-
-button{
-  background:var(--navy);
-  color:white;
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  -webkit-tap-highlight-color:transparent;
-  transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .22s ease,transform .18s ease,filter .2s ease;
-}
-
-button:hover{
-  background:var(--navy2);
-}
-
-button:active,
-.file a:active{
-  transform:scale(.97) translateY(1px);
-  box-shadow:0 2px 6px rgba(16,35,63,.12);
-}
-
-button:focus-visible,
-.file a:focus-visible{
-  outline:3px solid #7EA7D0;
-  outline-offset:3px;
-}
-
-.secondary{
-  background:#E9EEF4;
-  color:var(--navy);
-}
-
-.secondary:hover{
-  background:#DCE5EF;
-  color:var(--navy);
-}
-
-.danger{
-  background:var(--danger);
-  color:white;
-}
-
-.danger:hover{
-  background:#A93636;
-}
-
-.file .danger{
-  width:auto;
-  padding:9px 15px;
-  margin:0;
-  font-size:12px;
-}
-
-h3{
-  color:var(--navy);
-  font-size:17px;
-}
-
-.note{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-}
-
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+button,input,select{font-family:inherit}
+.topbar{height:78px;background:linear-gradient(110deg,#32145E,#60349A);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #08264b25}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:13px;padding:3px}
+.brand-name{font-size:24px;font-weight:900;letter-spacing:.2px}
+.brand small{display:block;font-size:11px;color:#c8d8eb;margin-top:3px}
+.top-links{display:flex;align-items:center;gap:9px}
+.top-links a,.top-links button{color:#eaf2fc;text-decoration:none;background:transparent;border:0;padding:12px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
+.top-links a:hover,.top-links button:hover,.top-links .current{background:#ffffff18;color:#fff}
+.top-user{font-size:13px;color:#d7e5f5;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;width:100%;max-width:none;margin:0;padding:20px}
+.sidebar{grid-column:2;grid-row:1;background:linear-gradient(180deg,#35165F,#60349A);color:white;border-radius:20px;padding:22px 15px;min-height:calc(100vh - 118px);position:sticky;top:98px;align-self:start;display:flex;flex-direction:column;gap:8px}
+.side-title{font-size:11px;color:#a9c2df;padding:4px 12px 12px;letter-spacing:1px}
+.side-link{border:0;background:transparent;color:#e8f1fc;text-decoration:none;text-align:right;padding:14px 13px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:12px}
+.side-link:hover,.side-link.active{background:#ffffff1c;color:white}
+.side-link.active{box-shadow:inset -4px 0 var(--gold)}
+.side-icon{width:25px;text-align:center;font-size:19px}
+.side-promo{margin-top:auto;background:#ffffff12;border:1px solid #ffffff20;border-radius:16px;padding:16px;text-align:center;line-height:1.8}
+.side-promo .promo-icon{font-size:42px}
+.side-promo strong{display:block;font-size:15px}
+.side-promo p{font-size:12px;color:#c9d9ec;margin:6px 0 0}
+.content{grid-column:1;grid-row:1;min-width:0;width:100%}
+.hero{min-height:205px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(90deg,#35165F 0%,#60349A 55%,#8055B7 100%);color:white;display:flex;align-items:center;padding:32px 5%;box-shadow:0 8px 24px #0b31501c}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#32145F 0%,#32145Fe8 35%,#32145F40 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover;opacity:.9}
+.hero-content{position:relative;z-index:1;max-width:620px}
+.hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px;font-weight:900}
+.hero p{margin:0;color:#e0ecfa;font-size:16px;line-height:1.9}
+.hero-badge{display:inline-block;margin-top:17px;padding:9px 17px;border-radius:30px;background:#ffffff22;border:1px solid #ffffff35;font-size:12px;color:#fff}
+.section{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;margin-top:18px;box-shadow:0 5px 18px #153a6410}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.section-head h2{margin:0;color:var(--navy);font-size:20px;display:flex;align-items:center;gap:9px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.text-link{border:1px solid #cfe0f6;background:#F4ECFF;color:var(--navy);padding:9px 14px;border-radius:30px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:17px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 13px #153a640d}
+.stat-icon{width:48px;height:48px;display:grid;place-items:center;background:#F4ECFF;border-radius:15px;font-size:24px;flex-shrink:0}
+.stat strong{display:block;font-size:23px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.subject{min-height:145px;border:1px solid #d8e6f8;border-radius:16px;background:linear-gradient(145deg,#fff,#f0f6ff);padding:15px 12px;color:var(--navy);cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden;transition:.22s}
+.subject:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#E8D9FA;top:-48px;right:-35px;opacity:.8}
+.subject .subject-icon{font-size:32px;position:relative}
+.subject strong{font-size:14px;position:relative}
+.subject small{color:var(--muted);font-size:11px;position:relative}
+.subject .arrow{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:15px;position:relative}
+.subject.active{background:linear-gradient(145deg,#0c3567,#1c5a98);color:#fff;border-color:#174c83;box-shadow:0 7px 18px #40206F40}
+.subject.active:before{background:#ffffff20}
+.subject.active small{color:#d8e8fb}
+.subject.active .arrow{background:#fff;color:var(--navy)}
+.study-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(245px,1fr);gap:17px;margin-top:18px}
+.materials-section{margin-top:0;min-width:0}
+.materials-list{display:grid;gap:10px}
+.search-panel{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,.8fr) auto;gap:10px;margin:0 0 14px;align-items:center}
+.search-panel input,.search-panel select{margin:0;min-width:0}
+.search-meta{font-size:12px;color:var(--muted);margin:0 0 10px}
+.search-clear{border:1px solid var(--border);background:#F4ECFF;color:var(--navy);border-radius:10px;padding:12px 14px;font-weight:bold;cursor:pointer;white-space:nowrap}
+@media(max-width:560px){.search-panel{grid-template-columns:1fr 1fr}.search-panel input{grid-column:1/-1}.search-clear{grid-column:1/-1}}
+.file{border:1px solid var(--border);border-radius:13px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;transition:.2s}
+.file:hover{border-color:#b8cde7;box-shadow:0 5px 14px #153a6410;transform:translateY(-1px)}
+.file-info{min-width:0}
+.file strong{color:var(--navy);font-size:14px;line-height:1.7;display:block;overflow-wrap:anywhere}
+.file small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.file-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pdf-link,.danger{border:0;border-radius:9px;padding:10px 13px;font-size:12px;font-weight:bold;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pdf-link{background:var(--navy);color:#fff}
+.pdf-link:hover{background:var(--navy2)}
+.danger{background:var(--danger);color:#fff}
+.danger:hover{background:#a93636}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);line-height:2}
+.schedule{margin-top:0}
+.schedule-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.schedule-item:last-child{border-bottom:0}
+.date-chip{width:48px;height:48px;border-radius:14px;background:#F4ECFF;color:var(--navy);display:grid;place-items:center;text-align:center;flex-shrink:0;font-weight:bold}
+.date-chip small{display:block;font-size:10px;color:var(--muted)}
+.schedule-item strong{font-size:13px;color:var(--navy)}
+.schedule-item p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.schedule-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
+.admin-section{margin-top:18px}
+.admin-label{display:inline-block;background:#F4ECFF;color:var(--navy);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:10px}
+input,select{width:100%;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:10px;font-size:14px;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus{border-color:#6595c9;box-shadow:0 0 0 3px #8654C715}
+input::placeholder{color:#98a7b8}
+input[type=file]::file-selector-button{background:#F0E8FA;color:var(--navy);border:0;padding:8px 11px;border-radius:7px;margin-left:9px;cursor:pointer}
+.primary-btn,.secondary-btn{width:100%;border:0;border-radius:10px;padding:13px;margin:7px 0;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+.primary-btn{background:linear-gradient(110deg,#40206F,#7043A8);color:#fff}
+.secondary-btn{background:#F0E8FA;color:var(--navy)}
+.note{font-size:12px;color:var(--muted);line-height:1.8}
 #adminMessage{color:var(--success)}
-
 .hidden{display:none!important}
-
-.empty-state{
-  text-align:center;
-  padding:35px 12px;
-  color:var(--muted);
-  line-height:2;
+footer{background:#32145F;color:#d7e4f3;margin-top:24px;padding:27px 22px;text-align:center;line-height:2}
+footer strong{font-size:19px;color:#fff}
+.footer-desc{max-width:650px;margin:8px auto;color:#b9cbe0;font-size:12px}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px}
+.footer-links a{color:#fff;text-decoration:none;font-size:13px}
+.footer-copy{border-top:1px solid #ffffff20;padding-top:12px;margin-top:12px;font-size:11px;color:#a9bdd4}
+button,.pdf-link{ -webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:hidden}
+button:active,.pdf-link:active{transform:scale(.97)}
+button:focus-visible,.pdf-link:focus-visible{outline:3px solid #B68AE8;outline-offset:3px}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .6s ease-out;background:#ffffff55;pointer-events:none;z-index:0}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@media(hover:hover){button:hover,.pdf-link:hover{box-shadow:0 7px 17px #40206F25;transform:translateY(-2px)}}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px;width:100%}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.top-links a{padding:10px 8px}}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:68px;padding:9px 12px;flex-wrap:wrap}
+ .brand{min-width:0}.brand img{width:43px;height:43px}.brand-name{font-size:20px}.brand small{font-size:9px}
+ .top-links{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+ .top-links a,.top-links button{font-size:12px;padding:8px 10px;white-space:nowrap}
+ .top-user{font-size:11px}
+ .layout{display:flex;flex-direction:column;padding:12px}
+ .sidebar{position:static;min-height:0;order:0;display:flex;flex-direction:row;overflow-x:auto;padding:8px;border-radius:13px;gap:5px}
+ .side-title,.side-promo{display:none}
+ .side-link{white-space:nowrap;padding:10px 12px;font-size:12px}
+ .side-icon{font-size:16px;width:auto}
+ .content{order:1}
+ .hero{min-height:180px;padding:25px 22px}
+ .hero p{font-size:13px}
+ .stats{gap:8px}.stat{padding:11px;gap:8px}.stat-icon{width:39px;height:39px;font-size:20px}.stat strong{font-size:19px}.stat span{font-size:10px}
+ .subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .subject{min-height:130px}
+ .study-grid{grid-template-columns:1fr}
+ .schedule{order:2}
+ .section{padding:15px;margin-top:13px}
+ .section-head h2{font-size:17px}
+ .file{align-items:flex-start;flex-direction:column}
+ .file-actions{width:100%}.pdf-link{flex:1;text-align:center}
 }
-
-.empty-state span{
-  display:block;
-  font-size:32px;
-  margin-bottom:8px;
-}
-
-.admin-label{
-  display:inline-block;
-  background:#EDF2F8;
-  color:var(--navy);
-  border-radius:7px;
-  padding:7px 12px;
-  font-size:11px;
-  font-weight:bold;
-  margin-bottom:12px;
-}
-
-footer{
-  text-align:center;
-  padding:38px 18px;
-  color:#D4DEEA;
-  background:var(--navy);
-  font-size:13px;
-  line-height:2;
-  margin-top:35px;
-}
-
-footer strong{
-  color:white;
-  font-size:19px;
-}
-
-.footer-description{
-  max-width:650px;
-  margin:13px auto;
-  color:#C3D0DF;
-  line-height:2;
-}
-
-.footer-credit{
-  margin:18px 0;
-  color:white;
-  font-weight:bold;
-}
-
-.footer-links{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-
-.footer-links a{
-  color:#FFFFFF;
-  text-decoration:none;
-  transition:.2s;
-}
-
-.footer-links a:hover{
-  color:#AFC9E5;
-  text-decoration:underline;
-}
-
-.footer-whatsapp{color:#D4DEEA}
-
-.footer-copy{
-  margin-top:20px;
-  padding-top:15px;
-  border-top:1px solid rgba(255,255,255,.13);
-  color:#AAB9CB;
-  font-size:11px;
-}
-
-/* ===== Interactive button effects ===== */
-button,
-.file a{
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-}
-
-@media (hover:hover){
-  button:hover,
-  .file a:hover{
-    transform:translateY(-2px);
-    box-shadow:0 7px 17px rgba(16,35,63,.16);
-  }
-
-  .subject:hover{
-    transform:translateY(-3px);
-    box-shadow:0 7px 17px rgba(16,35,63,.09);
-  }
-
-  .danger:hover{
-    box-shadow:0 7px 16px rgba(199,71,71,.2);
-  }
-}
-
-button .ripple,
-.file a .ripple{
-  position:absolute;
-  border-radius:50%;
-  transform:scale(0);
-  animation:ripple-effect .6s ease-out;
-  background:rgba(255,255,255,.38);
-  pointer-events:none;
-  z-index:0;
-}
-
-button > *,
-.file a > *{
-  position:relative;
-  z-index:1;
-}
-
-@keyframes ripple-effect{
-  to{
-    transform:scale(1);
-    opacity:0;
-  }
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
-    scroll-behavior:auto!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
-}
-
-@media(max-width:600px){
-  header{padding:38px 15px}
-  header h1{font-size:34px}
-  main{margin:20px auto;padding:0 12px}
-  .panel{padding:19px 14px}
-  .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .subject{min-height:75px;padding:13px 9px;font-size:12px}
-  .file{align-items:flex-start}
-  .file a{width:100%;text-align:center}
-  .file .danger{width:100%}
-  h2{font-size:18px}
-  .footer-links{gap:12px}
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="header-content">
-
-<div class="logo">
-<img src="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg" alt="LabXplain Logo">
-</div>
-
-<h1>LabXplain</h1>
-<p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
-<div class="header-label">MEDICAL LABORATORY SCIENCES</div>
-
-</div>
+<header class="topbar">
+  <div class="brand">
+    <img src="https://onphxrwjphjzlighaimf.supabase.co/storage/v1/object/public/LabXplain%20bucket/site-assets/LabXplain_logo.jpg" alt="LabXplain">
+    <div><div class="brand-name">LabXplain</div><small>Medical Laboratory Library</small></div>
+  </div>
+  <nav class="top-links">
+    <a class="current" href="#home">الرئيسية</a>
+    <a href="#subjectsSection">المواد الدراسية</a>
+    <a href="#materialsSection">المحاضرات</a>
+    <a href="#adminSection">حسابي / الأدمن</a>
+  </nav>
+  <div class="top-user">🎓 طالب تحليلات</div>
 </header>
 
-<main>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-title">القائمة الرئيسية</div>
+    <a class="side-link active" href="#home"><span class="side-icon">⌂</span> الرئيسية</a>
+    <a class="side-link" href="#subjectsSection"><span class="side-icon">▦</span> موادي</a>
+    <a class="side-link" href="#materialsSection"><span class="side-icon">▤</span> المحاضرات</a>
+    <a class="side-link" href="#materialsSection"><span class="side-icon">❔</span> بنك الأسئلة</a>
+    <a class="side-link" href="#adminSection"><span class="side-icon">♙</span> حسابي / الأدمن</a>
+    <div class="side-promo">
+      <div class="promo-icon">🎓📚</div>
+      <strong>رحلتك نحو التميز</strong>
+      <p>تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.</p>
+    </div>
+  </aside>
 
-<section class="panel">
-<h2>📚 المواد الدراسية</h2>
-<p class="section-description">اختر المادة الدراسية للوصول إلى المحاضرات والملفات الخاصة بها.</p>
-<div class="subjects" id="subjects"></div>
-</section>
+  <main class="content" id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>أهلاً بك في LabXplain 👋</h1>
+        <p>مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية</p>
+        <span class="hero-badge">🔬 MEDICAL LABORATORY SCIENCES · Learn • Practice • Excel</span>
+      </div>
+    </section>
 
-<section class="panel">
-<h2 id="listTitle">📄 جميع المحاضرات</h2>
-<div id="materials">جاري تحميل المحاضرات...</div>
-</section>
+    <section class="stats" aria-label="إحصائيات المكتبة">
+      <div class="stat"><div class="stat-icon">🏆</div><div><strong>ابدأ</strong><span>رحلتك التعليمية</span></div></div>
+      <div class="stat"><div class="stat-icon">📄</div><div><strong id="materialCount">—</strong><span>المحاضرات المتوفرة</span></div></div>
+      <div class="stat"><div class="stat-icon">📚</div><div><strong id="subjectCount">8</strong><span>المواد الدراسية</span></div></div>
+      <div class="stat"><div class="stat-icon">📈</div><div><strong>استمر</strong><span>خطوة نحو مستقبل أفضل</span></div></div>
+    </section>
 
-<section class="panel">
-<h2>🔐 دخول الأدمن</h2>
+    <section class="section" id="subjectsSection">
+      <div class="section-head">
+        <div><h2>📚 موادي الدراسية</h2><p>اختر المادة للوصول إلى محاضراتها وملفاتها.</p></div>
+        <button class="text-link" id="showAllBtn" type="button">عرض الكل ←</button>
+      </div>
+      <div class="subject-grid" id="subjects"></div>
+    </section>
 
-<div id="loginArea">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button id="loginBtn">تسجيل الدخول</button>
-<p class="note">هذه المنطقة مخصصة لإدارة المكتبة.</p>
+    <div class="study-grid">
+      <section class="section materials-section" id="materialsSection">
+        <div class="section-head">
+          <div><h2 id="listTitle">📘 جميع المحاضرات</h2><p>المواد والملفات المضافة إلى المكتبة.</p></div>
+          <button class="text-link" id="clearFilterBtn" type="button">عرض الجميع</button>
+        </div>
+        <div class="search-panel" role="search" aria-label="البحث عن المحاضرات">
+          <input id="materialSearch" type="search" placeholder="🔎 ابحث باسم المحاضرة أو المادة..." aria-label="ابحث عن محاضرة">
+          <select id="subjectFilter" aria-label="فلترة حسب المادة">
+            <option value="">كل المواد</option>
+            <option value="Parasitology">Parasitology</option>
+            <option value="Physiology">Physiology</option>
+            <option value="Bacteriology">Bacteriology</option>
+            <option value="Histology">Histology</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biostatistics">Biostatistics</option>
+            <option value="Computer application">Computer application</option>
+            <option value="MCQs file">MCQs file</option>
+          </select>
+          <button class="search-clear" id="resetSearchBtn" type="button">مسح البحث</button>
+        </div>
+        <p class="search-meta" id="searchMeta" aria-live="polite">جاري تحميل النتائج...</p>
+        <div id="materials" class="materials-list">جاري تحميل المحاضرات...</div>
+      </section>
+
+      <section class="section schedule">
+        <div class="section-head"><div><h2>🗓️ مساحة دراستك</h2><p>نظّم مراجعتك القادمة.</p></div></div>
+        <div class="schedule-item"><div class="date-chip">01<small>ابدأ</small></div><div><strong>اختر المادة</strong><p>حدد المادة التي تريد دراستها.</p></div></div>
+        <div class="schedule-item"><div class="date-chip">02<small>راجع</small></div><div><strong>افتح المحاضرة</strong><p>اقرأ ملف PDF ودوّن ملاحظاتك.</p></div></div>
+        <div class="schedule-item"><div class="date-chip">03<small>اختبر</small></div><div><strong>ثبّت معلوماتك</strong><p>راجع الأسئلة والملخصات المتوفرة.</p></div></div>
+        <p class="schedule-note">هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.</p>
+      </section>
+    </div>
+
+    <section class="section admin-section" id="adminSection">
+      <div class="section-head"><div><h2>🔐 دخول الأدمن</h2><p>إدارة محتوى المكتبة وإضافة المحاضرات.</p></div></div>
+      <div id="loginArea">
+        <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+        <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+        <button id="loginBtn" class="primary-btn" type="button">تسجيل الدخول</button>
+        <p class="note">هذه المنطقة مخصصة لإدارة المكتبة.</p>
+      </div>
+      <div id="adminArea" class="hidden">
+        <div class="admin-label">ADMIN PANEL</div>
+        <h3>إضافة محاضرة جديدة</h3>
+        <input id="title" placeholder="عنوان المحاضرة">
+        <select id="subjectSelect">
+          <option value="Parasitology">Parasitology</option>
+          <option value="Physiology">Physiology</option>
+          <option value="Bacteriology">Bacteriology</option>
+          <option value="Histology">Histology</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Biostatistics">Biostatistics</option>
+          <option value="Computer application">Computer application</option>
+          <option value="MCQs file">MCQs file</option>
+        </select>
+        <input id="pdfFile" type="file" accept="application/pdf">
+        <button id="uploadBtn" class="primary-btn" type="button">رفع المحاضرة</button>
+        <button id="logoutBtn" class="secondary-btn" type="button">تسجيل الخروج</button>
+        <p id="adminMessage" class="note"></p>
+      </div>
+    </section>
+  </main>
 </div>
-
-<div id="adminArea" class="hidden">
-
-<div class="admin-label">ADMIN PANEL</div>
-<h3>إضافة محاضرة جديدة</h3>
-
-<input id="title" placeholder="عنوان المحاضرة">
-
-<select id="subjectSelect">
-<option value="Parasitology">Parasitology</option>
-<option value="Physiology">Physiology</option>
-<option value="Bacteriology">Bacteriology</option>
-<option value="Histology">Histology</option>
-<option value="Chemistry">Chemistry</option>
-<option value="Biostatistics">Biostatistics</option>
-<option value="Computer application">Computer application</option>
-<option value="MCQs file">MCQs file</option>
-</select>
-
-<input id="pdfFile" type="file" accept="application/pdf">
-<button id="uploadBtn">رفع المحاضرة</button>
-<button id="logoutBtn" class="secondary">تسجيل الخروج</button>
-<p id="adminMessage" class="note"></p>
-
-</div>
-</section>
-
-</main>
 
 <footer>
-
-<strong>LabXplain | Medical Laboratory Library</strong>
-
-<p class="footer-description">
-A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.
-</p>
-
-<div class="footer-credit">
-Designed &amp; Developed by Mustafa Ziad
-</div>
-
-<div>Contact &amp; Social Media</div>
-
-<div class="footer-links">
-<a href="https://t.me/isosafawi" target="_blank" rel="noopener">Telegram: @isosafawi</a>
-<a href="https://instagram.com/isusafawi" target="_blank" rel="noopener">Instagram: @isusafawi</a>
-<span class="footer-whatsapp">WhatsApp: zct0</span>
-</div>
-
-<div class="footer-copy">
-© 2026 LabXplain. All Rights Reserved.
-</div>
-
+  <strong>LabXplain | Medical Laboratory Library</strong>
+  <p class="footer-desc">A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.</p>
+  <div>Designed &amp; Developed by Mustafa Ziad</div>
+  <div class="footer-links">
+    <a href="https://t.me/isosafawi" target="_blank" rel="noopener">Telegram: @isosafawi</a>
+    <a href="https://instagram.com/isusafawi" target="_blank" rel="noopener">Instagram: @isusafawi</a>
+    <span>WhatsApp: zct0</span>
+  </div>
+  <div class="footer-copy">© 2026 LabXplain. All Rights Reserved.</div>
 </footer>
 
 <script>
 const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
 const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
 const BUCKET = "LabXplain bucket";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const subjects = [
-"Parasitology",
-"Physiology",
-"Bacteriology",
-"Histology",
-"Chemistry",
-"Biostatistics",
-"Computer application",
-"MCQs file"
-];
-
-let selectedSubject = "";
-
-const subjectsBox = document.getElementById("subjects");
-
-subjects.forEach(subject => {
-const btn = document.createElement("button");
-btn.className = "subject";
-btn.textContent = subject;
-
-btn.onclick = () => {
-selectedSubject = subject;
-document.querySelectorAll(".subject").forEach(x => x.classList.remove("active"));
-btn.classList.add("active");
-loadMaterials();
-};
-
-subjectsBox.appendChild(btn);
-});
-
-async function loadMaterials(){
-
-const container = document.getElementById("materials");
-const heading = document.getElementById("listTitle");
-
-heading.textContent = selectedSubject
-? "📄 محاضرات " + selectedSubject
-: "📄 جميع المحاضرات";
-
-container.textContent = "جاري تحميل المحاضرات...";
-
-let query = db.from("materials")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(selectedSubject){
-query = query.eq("subject",selectedSubject);
-}
-
-const {data,error} = await query;
-
-if(error){
-container.textContent = "تعذر تحميل المحاضرات. حاول تحديث الصفحة.";
-return;
-}
-
-container.replaceChildren();
-
-if(!data || data.length === 0){
-container.textContent = "لا توجد محاضرات مضافة حالياً.";
-return;
-}
-
-data.forEach(item => {
-
-const box = document.createElement("div");
-box.className = "file";
-
-const info = document.createElement("div");
-
-const name = document.createElement("strong");
-name.textContent = "📘 " + item.title;
-
-const details = document.createElement("small");
-details.textContent = item.subject;
-
-info.append(name,details);
-
-const link = document.createElement("a");
-
-const {data:urlData} = db.storage
-.from(BUCKET)
-.getPublicUrl(item.file_path);
-
-link.href = urlData.publicUrl;
-link.target = "_blank";
-link.rel = "noopener";
-link.textContent = "عرض / تحميل PDF";
-
-box.append(info,link);
-
-if(!document.getElementById("adminArea").classList.contains("hidden")){
-
-const del = document.createElement("button");
-del.className = "danger";
-del.textContent = "حذف";
-del.style.width = "auto";
-del.onclick = () => deleteMaterial(item);
-
-box.appendChild(del);
-}
-
-container.appendChild(box);
-
-});
-}
-
-document.getElementById("loginBtn").onclick = async () => {
-
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
-
-const {error} = await db.auth.signInWithPassword({
-email,
-password
-});
-
-if(error){
-alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");
-return;
-}
-
-await checkSession();
-};
-
-async function checkSession(){
-
-const {data} = await db.auth.getSession();
-const loggedIn = !!data.session;
-
-document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
-document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
-
-await loadMaterials();
-}
-
-document.getElementById("logoutBtn").onclick = async () => {
-
-await db.auth.signOut();
-await checkSession();
-
-};
-
-document.getElementById("uploadBtn").onclick = async () => {
-
-const title = document.getElementById("title").value.trim();
-const subject = document.getElementById("subjectSelect").value;
-const file = document.getElementById("pdfFile").files[0];
-const message = document.getElementById("adminMessage");
-
-if(!title || !file){
-message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";
-return;
-}
-
-if(file.type !== "application/pdf"){
-message.textContent = "يرجى اختيار ملف PDF فقط.";
-return;
-}
-
-const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g,"");
-const path = subject + "/" + Date.now() + "-" + safeName;
-
-message.textContent = "جاري رفع الملف...";
-
-const {error:uploadError} = await db.storage
-.from(BUCKET)
-.upload(path,file,{
-contentType:"application/pdf",
-upsert:false
-});
-
-if(uploadError){
-message.textContent = "فشل رفع الملف: " + uploadError.message;
-return;
-}
-
-const {error:insertError} = await db.from("materials").insert({
-title,
-subject,
-file_name:file.name,
-file_path:path
-});
-
-if(insertError){
-
-await db.storage.from(BUCKET).remove([path]);
-
-message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
-return;
-}
-
-message.textContent = "تمت إضافة المحاضرة بنجاح.";
-
-document.getElementById("title").value = "";
-document.getElementById("pdfFile").value = "";
-
-await loadMaterials();
-
-};
-
-async function deleteMaterial(item){
-
-if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
-
-const {error:fileError} = await db.storage
-.from(BUCKET)
-.remove([item.file_path]);
-
-if(fileError){
-alert("تعذر حذف الملف: " + fileError.message);
-return;
-}
-
-const {error:rowError} = await db.from("materials")
-.delete()
-.eq("id",item.id);
-
-if(rowError){
-alert("تم حذف الملف لكن تعذر حذف بياناته.");
-return;
-}
-
-await loadMaterials();
-
-}
-
-/* Ripple effect: adds a click-position ripple without changing button actions */
-document.addEventListener("click", event => {
-  const control = event.target.closest("button, .file a");
-  if (!control) return;
-
-  const rect = control.getBoundingClientRect();
-  const ripple = document.createElement("span");
-  const diameter = Math.max(rect.width, rect.height) * 2;
-  const x = event.clientX - rect.left - diameter / 2;
-  const y = event.clientY - rect.top - diameter / 2;
-
-  ripple.className = "ripple";
-  ripple.style.width = diameter + "px";
-  ripple.style.height = diameter + "px";
-  ripple.style.left = x + "px";
-  ripple.style.top = y + "px";
-
-  const oldRipple = control.querySelector(".ripple");
-  if (oldRipple) oldRipple.remove();
-
-  control.appendChild(ripple);
-  ripple.addEventListener("animationend", () => ripple.remove(), {once:true});
-});
-
-db.auth.onAuthStateChange(() => {
-setTimeout(checkSession,0);
-});
-
-checkSession();
-</script>
-
-</body>
-</html>
+  {name:"Parasitology",icon:"🦠"},
+  {name:"Physiology",icon:"💓"},
+  {name:"Bacteriology",icon:"🧫"},
+  {name:"Histology",icon:"🔬"},
+  {name:"Chemistry",icon:"⚗️"},
+  {name:"Biostatistics",icon:"📊"},
+  {name:"Computer
