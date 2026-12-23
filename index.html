@@ -10,15 +10,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --navy:#09264B;--navy2:#123D70;--blue:#2476C7;--sky:#EAF3FF;
-  --bg:#F4F7FC;--white:#fff;--text:#19324F;--muted:#7789A0;
-  --border:#E1EAF5;--gold:#F5B82E;--danger:#C74747;--success:#23866B;
+  --navy:#40206F;--navy2:#5B3194;--blue:#8654C7;--sky:#F4ECFF;
+  --bg:#FBF8FF;--white:#fff;--text:#33234A;--muted:#887B9B;
+  --border:#E9DFF5;--gold:#FFC928;--danger:#C74747;--success:#23866B;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
 button,input,select{font-family:inherit}
-.topbar{height:78px;background:linear-gradient(110deg,#061D3A,#0D3564);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #08264b25}
+.topbar{height:78px;background:linear-gradient(110deg,#32145E,#60349A);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #08264b25}
 .brand{display:flex;align-items:center;gap:12px;min-width:220px}
 .brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:13px;padding:3px}
 .brand-name{font-size:24px;font-weight:900;letter-spacing:.2px}
@@ -27,8 +27,8 @@ button,input,select{font-family:inherit}
 .top-links a,.top-links button{color:#eaf2fc;text-decoration:none;background:transparent;border:0;padding:12px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px}
 .top-links a:hover,.top-links button:hover,.top-links .current{background:#ffffff18;color:#fff}
 .top-user{font-size:13px;color:#d7e5f5;white-space:nowrap}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 238px;gap:20px;max-width:1600px;margin:auto;padding:20px}
-.sidebar{grid-column:2;grid-row:1;background:linear-gradient(180deg,#0A2A52,#123D70);color:white;border-radius:20px;padding:22px 15px;min-height:calc(100vh - 118px);position:sticky;top:98px;align-self:start;display:flex;flex-direction:column;gap:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;width:100%;max-width:none;margin:0;padding:20px}
+.sidebar{grid-column:2;grid-row:1;background:linear-gradient(180deg,#35165F,#60349A);color:white;border-radius:20px;padding:22px 15px;min-height:calc(100vh - 118px);position:sticky;top:98px;align-self:start;display:flex;flex-direction:column;gap:8px}
 .side-title{font-size:11px;color:#a9c2df;padding:4px 12px 12px;letter-spacing:1px}
 .side-link{border:0;background:transparent;color:#e8f1fc;text-decoration:none;text-align:right;padding:14px 13px;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;gap:12px}
 .side-link:hover,.side-link.active{background:#ffffff1c;color:white}
@@ -38,9 +38,9 @@ button,input,select{font-family:inherit}
 .side-promo .promo-icon{font-size:42px}
 .side-promo strong{display:block;font-size:15px}
 .side-promo p{font-size:12px;color:#c9d9ec;margin:6px 0 0}
-.content{grid-column:1;grid-row:1;min-width:0}
-.hero{min-height:205px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(90deg,#082b56 0%,#164d83 48%,#174b7c 100%);color:white;display:flex;align-items:center;padding:32px 5%;box-shadow:0 8px 24px #0b31501c}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#082b56 0%,#082b56e8 35%,#082b5640 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover;opacity:.9}
+.content{grid-column:1;grid-row:1;min-width:0;width:100%}
+.hero{min-height:205px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(90deg,#35165F 0%,#60349A 55%,#8055B7 100%);color:white;display:flex;align-items:center;padding:32px 5%;box-shadow:0 8px 24px #0b31501c}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#32145F 0%,#32145Fe8 35%,#32145F40 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover;opacity:.9}
 .hero-content{position:relative;z-index:1;max-width:620px}
 .hero h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px;font-weight:900}
 .hero p{margin:0;color:#e0ecfa;font-size:16px;line-height:1.9}
@@ -49,20 +49,20 @@ button,input,select{font-family:inherit}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .section-head h2{margin:0;color:var(--navy);font-size:20px;display:flex;align-items:center;gap:9px}
 .section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.text-link{border:1px solid #cfe0f6;background:#edf5ff;color:var(--navy);padding:9px 14px;border-radius:30px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.text-link{border:1px solid #cfe0f6;background:#F4ECFF;color:var(--navy);padding:9px 14px;border-radius:30px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:17px}
 .stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 13px #153a640d}
-.stat-icon{width:48px;height:48px;display:grid;place-items:center;background:#edf5ff;border-radius:15px;font-size:24px;flex-shrink:0}
+.stat-icon{width:48px;height:48px;display:grid;place-items:center;background:#F4ECFF;border-radius:15px;font-size:24px;flex-shrink:0}
 .stat strong{display:block;font-size:23px;color:var(--navy)}
 .stat span{font-size:12px;color:var(--muted)}
 .subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .subject{min-height:145px;border:1px solid #d8e6f8;border-radius:16px;background:linear-gradient(145deg,#fff,#f0f6ff);padding:15px 12px;color:var(--navy);cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;position:relative;overflow:hidden;transition:.22s}
-.subject:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#dcecff;top:-48px;right:-35px;opacity:.8}
+.subject:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#E8D9FA;top:-48px;right:-35px;opacity:.8}
 .subject .subject-icon{font-size:32px;position:relative}
 .subject strong{font-size:14px;position:relative}
 .subject small{color:var(--muted);font-size:11px;position:relative}
 .subject .arrow{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:15px;position:relative}
-.subject.active{background:linear-gradient(145deg,#0c3567,#1c5a98);color:#fff;border-color:#174c83;box-shadow:0 7px 18px #0a2c5740}
+.subject.active{background:linear-gradient(145deg,#0c3567,#1c5a98);color:#fff;border-color:#174c83;box-shadow:0 7px 18px #40206F40}
 .subject.active:before{background:#ffffff20}
 .subject.active small{color:#d8e8fb}
 .subject.active .arrow{background:#fff;color:var(--navy)}
@@ -84,24 +84,24 @@ button,input,select{font-family:inherit}
 .schedule{margin-top:0}
 .schedule-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
 .schedule-item:last-child{border-bottom:0}
-.date-chip{width:48px;height:48px;border-radius:14px;background:#eaf3ff;color:var(--navy);display:grid;place-items:center;text-align:center;flex-shrink:0;font-weight:bold}
+.date-chip{width:48px;height:48px;border-radius:14px;background:#F4ECFF;color:var(--navy);display:grid;place-items:center;text-align:center;flex-shrink:0;font-weight:bold}
 .date-chip small{display:block;font-size:10px;color:var(--muted)}
 .schedule-item strong{font-size:13px;color:var(--navy)}
 .schedule-item p{margin:4px 0 0;color:var(--muted);font-size:11px}
 .schedule-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:10px}
 .admin-section{margin-top:18px}
-.admin-label{display:inline-block;background:#edf4fc;color:var(--navy);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:10px}
+.admin-label{display:inline-block;background:#F4ECFF;color:var(--navy);border-radius:7px;padding:7px 11px;font-size:11px;font-weight:bold;margin-bottom:10px}
 input,select{width:100%;padding:13px 14px;margin:7px 0;border:1px solid var(--border);border-radius:10px;font-size:14px;background:#fff;color:var(--text);outline:none}
-input:focus,select:focus{border-color:#6595c9;box-shadow:0 0 0 3px #2476c715}
+input:focus,select:focus{border-color:#6595c9;box-shadow:0 0 0 3px #8654C715}
 input::placeholder{color:#98a7b8}
-input[type=file]::file-selector-button{background:#eaf2fc;color:var(--navy);border:0;padding:8px 11px;border-radius:7px;margin-left:9px;cursor:pointer}
+input[type=file]::file-selector-button{background:#F0E8FA;color:var(--navy);border:0;padding:8px 11px;border-radius:7px;margin-left:9px;cursor:pointer}
 .primary-btn,.secondary-btn{width:100%;border:0;border-radius:10px;padding:13px;margin:7px 0;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
-.primary-btn{background:linear-gradient(110deg,#0b315f,#1b5b98);color:#fff}
-.secondary-btn{background:#eaf1f9;color:var(--navy)}
+.primary-btn{background:linear-gradient(110deg,#40206F,#7043A8);color:#fff}
+.secondary-btn{background:#F0E8FA;color:var(--navy)}
 .note{font-size:12px;color:var(--muted);line-height:1.8}
 #adminMessage{color:var(--success)}
 .hidden{display:none!important}
-footer{background:#08264b;color:#d7e4f3;margin-top:24px;padding:27px 22px;text-align:center;line-height:2}
+footer{background:#32145F;color:#d7e4f3;margin-top:24px;padding:27px 22px;text-align:center;line-height:2}
 footer strong{font-size:19px;color:#fff}
 .footer-desc{max-width:650px;margin:8px auto;color:#b9cbe0;font-size:12px}
 .footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px}
@@ -109,11 +109,11 @@ footer strong{font-size:19px;color:#fff}
 .footer-copy{border-top:1px solid #ffffff20;padding-top:12px;margin-top:12px;font-size:11px;color:#a9bdd4}
 button,.pdf-link{ -webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:hidden}
 button:active,.pdf-link:active{transform:scale(.97)}
-button:focus-visible,.pdf-link:focus-visible{outline:3px solid #85b7ec;outline-offset:3px}
+button:focus-visible,.pdf-link:focus-visible{outline:3px solid #B68AE8;outline-offset:3px}
 .ripple{position:absolute;border-radius:50%;transform:scale(0);animation:ripple .6s ease-out;background:#ffffff55;pointer-events:none;z-index:0}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
-@media(hover:hover){button:hover,.pdf-link:hover{box-shadow:0 7px 17px #09264b25;transform:translateY(-2px)}}
-@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.top-links a{padding:10px 8px}}
+@media(hover:hover){button:hover,.pdf-link:hover{box-shadow:0 7px 17px #40206F25;transform:translateY(-2px)}}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px;width:100%}.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 16px}.top-links a{padding:10px 8px}}
 @media(max-width:760px){
  .topbar{height:auto;min-height:68px;padding:9px 12px;flex-wrap:wrap}
  .brand{min-width:0}.brand img{width:43px;height:43px}.brand-name{font-size:20px}.brand small{font-size:9px}
@@ -306,128 +306,4 @@ async function loadMaterials(){
   container.textContent = "جاري تحميل المحاضرات...";
   let query = db.from("materials").select("*").order("created_at",{ascending:false});
   if(selectedSubject) query = query.eq("subject",selectedSubject);
-  const {data,error} = await query;
-  if(error){
-    container.textContent = "تعذر تحميل المحاضرات. حاول تحديث الصفحة.";
-    return;
-  }
-  document.getElementById("materialCount").textContent = data ? data.length : 0;
-  container.replaceChildren();
-  if(!data || data.length === 0){
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "📂 لا توجد محاضرات مضافة حالياً لهذه المادة.";
-    container.appendChild(empty);
-    return;
-  }
-  const isAdmin = !document.getElementById("adminArea").classList.contains("hidden");
-  data.forEach(item => {
-    const box = document.createElement("div");
-    box.className = "file";
-    const info = document.createElement("div");
-    info.className = "file-info";
-    const name = document.createElement("strong");
-    name.textContent = "📄 " + item.title;
-    const details = document.createElement("small");
-    details.textContent = item.subject;
-    info.append(name,details);
-    const actions = document.createElement("div");
-    actions.className = "file-actions";
-    const {data:urlData} = db.storage.from(BUCKET).getPublicUrl(item.file_path);
-    const link = document.createElement("a");
-    link.className = "pdf-link";
-    link.href = urlData.publicUrl;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "⬇ عرض / تحميل PDF";
-    actions.appendChild(link);
-    if(isAdmin){
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "danger";
-      del.textContent = "حذف";
-      del.addEventListener("click", () => deleteMaterial(item));
-      actions.appendChild(del);
-    }
-    box.append(info,actions);
-    container.appendChild(box);
-  });
-}
-
-document.getElementById("loginBtn").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const {error} = await db.auth.signInWithPassword({email,password});
-  if(error){alert("فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.");return;}
-  await checkSession();
-});
-
-async function checkSession(){
-  const {data} = await db.auth.getSession();
-  const loggedIn = !!data.session;
-  document.getElementById("loginArea").classList.toggle("hidden",loggedIn);
-  document.getElementById("adminArea").classList.toggle("hidden",!loggedIn);
-  await loadMaterials();
-}
-
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-  await checkSession();
-});
-
-document.getElementById("uploadBtn").addEventListener("click", async () => {
-  const title = document.getElementById("title").value.trim();
-  const subject = document.getElementById("subjectSelect").value;
-  const file = document.getElementById("pdfFile").files[0];
-  const message = document.getElementById("adminMessage");
-  if(!title || !file){message.textContent = "اكتب عنوان المحاضرة واختر ملف PDF.";return;}
-  if(file.type !== "application/pdf"){message.textContent = "يرجى اختيار ملف PDF فقط.";return;}
-  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g,"");
-  const path = subject + "/" + Date.now() + "-" + safeName;
-  message.textContent = "جاري رفع الملف...";
-  const {error:uploadError} = await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
-  if(uploadError){message.textContent = "فشل رفع الملف: " + uploadError.message;return;}
-  const {error:insertError} = await db.from("materials").insert({title,subject,file_name:file.name,file_path:path});
-  if(insertError){
-    await db.storage.from(BUCKET).remove([path]);
-    message.textContent = "تم رفع الملف لكن تعذرت إضافة بياناته: " + insertError.message;
-    return;
-  }
-  message.textContent = "تمت إضافة المحاضرة بنجاح.";
-  document.getElementById("title").value = "";
-  document.getElementById("pdfFile").value = "";
-  await loadMaterials();
-});
-
-async function deleteMaterial(item){
-  if(!confirm("هل تريد حذف هذه المحاضرة نهائياً؟")) return;
-  const {error:fileError} = await db.storage.from(BUCKET).remove([item.file_path]);
-  if(fileError){alert("تعذر حذف الملف: " + fileError.message);return;}
-  const {error:rowError} = await db.from("materials").delete().eq("id",item.id);
-  if(rowError){alert("تم حذف الملف لكن تعذر حذف بياناته.");return;}
-  await loadMaterials();
-}
-
-/* Ripple animation at the exact click point; existing actions remain unchanged. */
-document.addEventListener("click", event => {
-  const control = event.target.closest("button, .pdf-link");
-  if(!control) return;
-  const rect = control.getBoundingClientRect();
-  const size = Math.max(rect.width,rect.height) * 2;
-  const ripple = document.createElement("span");
-  ripple.className = "ripple";
-  ripple.style.width = size + "px";
-  ripple.style.height = size + "px";
-  ripple.style.left = (event.clientX - rect.left - size/2) + "px";
-  ripple.style.top = (event.clientY - rect.top - size/2) + "px";
-  const old = control.querySelector(".ripple");
-  if(old) old.remove();
-  control.appendChild(ripple);
-  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
-});
-
-db.auth.onAuthStateChange(() => {setTimeout(checkSession,0);});
-checkSession();
-</script>
-</body>
-</html>
+  const {data,er
