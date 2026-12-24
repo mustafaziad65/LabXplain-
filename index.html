@@ -292,6 +292,34 @@ button:focus-visible,a:focus-visible{outline:2px solid #D9AAA0;outline-offset:2p
 .midterm-entry small{color:#F0E4E5}
 .midterm-entry .arrow{background:#F8EEEE;color:#66535A}
 
+
+/* ===== Premium interaction & motion layer ===== */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+button,a,.subject,.file,.study-card,.stat,.midterm-entry,.section{
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,
+ background-color .25s ease,border-color .25s ease,filter .25s ease,opacity .25s ease;
+}
+button,.pdf-link,.download-link,.subject,.midterm-entry{position:relative;overflow:hidden}
+button:not(:disabled):active,.pdf-link:active,.download-link:active,.subject:active,.midterm-entry:active{
+ transform:scale(.965);
+}
+button:not(:disabled):hover,.pdf-link:hover,.download-link:hover,.subject:hover,.midterm-entry:hover{
+ filter:brightness(1.06);box-shadow:0 9px 24px #B58D9133;transform:translateY(-2px);
+}
+.subject:hover,.file:hover,.study-card:hover,.stat:hover{transform:translateY(-4px)}
+button:disabled{cursor:not-allowed;opacity:.6}
+.ripple{position:absolute;border-radius:50%;background:#F5DAD766;transform:scale(0);pointer-events:none;animation:lxRipple .65s ease-out}
+@keyframes lxRipple{to{transform:scale(1);opacity:0}}
+.lx-enter{animation:lxFadeUp .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes lxFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.lx-section-ready{animation:lxSectionIn .45s ease both}
+@keyframes lxSectionIn{from{opacity:.55;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.subject,.file,.study-card,.stat{will-change:transform}
+:focus-visible{outline:2px solid #D9AAA0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -725,6 +753,44 @@ document.addEventListener("click",event=>{
  const old=control.querySelector(".ripple");if(old)old.remove();control.appendChild(ripple);
  ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
 });
+
+
+/* ===== Smooth professional interactions ===== */
+(function(){
+ const animatedSelector=".hero,.section,.stat,.subject,.file,.study-card,.midterm-entry";
+ const revealTargets=()=>document.querySelectorAll(animatedSelector).forEach((el,i)=>{
+   if(el.dataset.lxReveal)return;
+   el.dataset.lxReveal="1";
+   if("IntersectionObserver" in window){
+     el.style.opacity="0";
+     el.style.transform="translateY(14px)";
+     revealObserver.observe(el);
+   }else el.classList.add("lx-enter");
+ });
+ const revealObserver=("IntersectionObserver" in window)?new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       const el=entry.target;
+       el.style.opacity="1";el.style.transform="";
+       el.classList.add("lx-enter");
+       revealObserver.unobserve(el);
+     }
+   });
+ },{threshold:.08,rootMargin:"0px 0px -24px 0px"}):null;
+ document.addEventListener("DOMContentLoaded",revealTargets);
+ const mo=new MutationObserver(()=>revealTargets());
+ mo.observe(document.body,{childList:true,subtree:true});
+ revealTargets();
+
+ document.addEventListener("click",event=>{
+   const control=event.target.closest("button,a");
+   if(!control||control.disabled)return;
+   control.classList.remove("lx-pressed");
+   void control.offsetWidth;
+   control.classList.add("lx-pressed");
+   setTimeout(()=>control.classList.remove("lx-pressed"),220);
+ },true);
+})();
 
 applyLanguage();
 applyTheme();
