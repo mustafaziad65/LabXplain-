@@ -201,7 +201,7 @@ img,video,iframe{max-width:100%}
 }
 
 
-/* ===== LabXplain palette 06: Charcoal + Rose Gold ===== */
+/* ===== LabXplain identity: Charcoal + Rose Gold ===== */
 :root{
  --navy:#66535A;
  --navy2:#92747B;
@@ -234,26 +234,61 @@ html[data-theme="dark"]{
  --gold:#E0B6AC;
  --shadow:0 5px 18px #0006;
 }
-.topbar{background:linear-gradient(110deg,#292528,#59464D);box-shadow:0 4px 18px #30262b25}
-.sidebar{background:linear-gradient(180deg,#30292D,#625057)}
-.hero{background:linear-gradient(100deg,#3A3035 0%,#756068 55%,#B18F91 100%);box-shadow:0 8px 24px #59464d20}
-.hero:before{background:linear-gradient(90deg,#30272c 0%,#59464de8 35%,#59464d40 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover}
+.topbar{
+ background:linear-gradient(110deg,#292528,#59464D);
+ box-shadow:0 4px 18px #30262b25;
+}
+.sidebar{
+ background:linear-gradient(180deg,#30292D,#625057);
+}
+.side-title{color:#E2CDD0}
+.side-link{color:#F4EBEC}
 .side-link.active{box-shadow:inset 4px 0 #D9AAA0}
+.hero{
+ background:linear-gradient(100deg,#3A3035 0%,#756068 55%,#B18F91 100%);
+ box-shadow:0 8px 24px #59464d20;
+}
+.hero:before{
+ background:linear-gradient(90deg,#30272c 0%,#59464de8 35%,#59464d40 100%),
+ url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1500&q=85') center/cover;
+}
+.hero p{color:#F1E6E8}
+.hero-badge{background:#59464D99;border-color:#D9AAA0}
 .subject:before{background:#D9AAA033}
-.subject .arrow{background:#66535A}
-.subject.active{background:linear-gradient(145deg,#514148,#94777D);border-color:#94777D;box-shadow:0 7px 18px #59464d35}
-.subject.active .arrow{color:#66535A}
+.subject .arrow{background:#66535A;color:#fff}
+.subject.active{
+ background:linear-gradient(145deg,#514148,#94777D);
+ border-color:#94777D;
+ box-shadow:0 7px 18px #59464d35;
+ color:#fff;
+}
+.subject.active .arrow{background:#F8EEEE;color:#66535A}
+.section,.stat,.file,.study-card,.admin-card{
+ border-color:var(--border);
+}
 .file:hover{border-color:#C49B9B}
 .pdf-link{background:#66535A}
 .pdf-link:hover{background:#92747B}
-.primary-btn{background:linear-gradient(110deg,#66535A,#A18187)}
-input:focus,select:focus{border-color:#B58D91;box-shadow:0 0 0 3px #B58D9118}
+.download-link{background:#23866B}
+.primary-btn{background:linear-gradient(110deg,#66535A,#A18187);color:#fff}
+input:focus,select:focus,textarea:focus{
+ border-color:#B58D91;
+ box-shadow:0 0 0 3px #B58D9118;
+}
 input[type=file]::file-selector-button{background:#F4EBEB;color:#66535A}
-footer{background:linear-gradient(110deg,#292528,#59464D);color:#F2E9E9}
-footer .footer-desc{color:#D8C8CB}
-footer .footer-copy{border-top-color:#ffffff24;color:#D0C0C3}
-button:focus-visible,.pdf-link:focus-visible{outline-color:#D9AAA0}
-.midterm-entry{background:linear-gradient(135deg,#40363B,#80676E);border-color:#B58D91;color:#fff}
+footer{
+ background:linear-gradient(110deg,#292528,#59464D);
+ color:#F2E9E9;
+}
+footer strong{color:#fff}
+.footer-desc{color:#D8C8CB}
+.footer-copy{border-top-color:#ffffff24;color:#D0C0C3}
+button:focus-visible,a:focus-visible{outline:2px solid #D9AAA0;outline-offset:2px}
+.midterm-entry{
+ background:linear-gradient(135deg,#40363B,#80676E);
+ border-color:#B58D91;
+ color:#fff;
+}
 .midterm-entry small{color:#F0E4E5}
 .midterm-entry .arrow{background:#F8EEEE;color:#66535A}
 
@@ -279,4 +314,422 @@ button:focus-visible,.pdf-link:focus-visible{outline-color:#D9AAA0}
 
 <div class="layout">
  <aside class="sidebar">
-  <div cla
+  <div class="side-title" data-i18n="mainMenu">القائمة الرئيسية</div>
+  <a class="side-link active" href="#home"><span class="side-icon">⌂</span><span data-i18n="home">الرئيسية</span></a>
+  <a class="side-link" href="#subjectsSection"><span class="side-icon">▦</span><span data-i18n="mySubjects">موادي</span></a>
+  <a class="side-link" href="#materialsSection"><span class="side-icon">▤</span><span data-i18n="lectures">المحاضرات</span></a>
+  <a class="side-link" href="#materialsSection"><span class="side-icon">❔</span><span data-i18n="questionBank">بنك الأسئلة</span></a>
+  <a class="side-link" href="#adminSection"><span class="side-icon">♙</span><span data-i18n="account">حسابي / الأدمن</span></a>
+  <div class="side-promo"><div class="promo-icon">🎓📚</div><strong data-i18n="promoTitle">رحلتك نحو التميز</strong><p data-i18n="promoText">تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.</p></div>
+ </aside>
+
+ <main class="content" id="home">
+  
+<section class="hero">
+  <div class="hero-content">
+    <h1>LabXplain - By Mustafa Ziad 🇮🇶</h1>
+    <p>مِنصة دراسية شاملة لطلاب التحليلات / جامعة آشور</p>
+    <span class="hero-badge">
+      🔬 MEDICAL LABORATORY SCIENCES · Learn • Practice • Excel
+    </span>
+  </div>
+</section>
+
+<div class="contact-info">
+  <h3>معرفات التواصل</h3>
+  <p>Telegram: @isosafawi</p>
+  <p>Instagram: @isusafawi</p>
+  <p>WhatsApp: @zct0</p>
+</div>
+  
+
+
+  <section class="stats" aria-label="Library statistics">
+   <div class="stat"><div class="stat-icon">🏆</div><div><strong data-i18n="start">ابدأ</strong><span data-i18n="journey">رحلتك التعليمية</span></div></div>
+   <div class="stat"><div class="stat-icon">📄</div><div><strong id="materialCount">—</strong><span data-i18n="availableLectures">المحاضرات المتوفرة</span></div></div>
+   <div class="stat"><div class="stat-icon">📚</div><div><strong id="subjectCount">8</strong><span data-i18n="studySubjects">المواد الدراسية</span></div></div>
+   <div class="stat"><div class="stat-icon">📈</div><div><strong data-i18n="keepGoing">استمر</strong><span data-i18n="future">خطوة نحو مستقبل أفضل</span></div></div>
+  </section>
+
+  <section class="section" id="subjectsSection">
+   <div class="section-head"><div><h2><span>📚</span><span data-i18n="myStudySubjects">موادي الدراسية</span></h2><p data-i18n="chooseSubject">اختر المادة للوصول إلى محاضراتها وملفاتها.</p></div>
+    <button class="text-link" id="showAllBtn" type="button" data-i18n="showAll">عرض الكل ←</button>
+   </div>
+   <div class="subject-grid" id="subjects"></div>
+  </section>
+
+  <section class="section" id="midtermSection">
+   <div class="section-head">
+    <div><h2>📝 <span data-i18n="midtermTitle">Midterm Exams</span></h2>
+     <p data-i18n="midtermDesc">أسئلة امتحانات المد تيرم مرتبة حسب المادة.</p></div>
+   </div>
+   <button class="subject midterm-entry" id="midtermEntryBtn" type="button" style="width:100%;min-height:105px">
+    <span class="subject-icon">📝</span>
+    <strong data-i18n="midtermOpen">الدخول إلى أسئلة المد</strong>
+    <small id="midtermCount">0 ملف</small>
+    <span class="arrow">←</span>
+   </button>
+  </section>
+
+  <div class="study-grid">
+   <section class="section materials-section" id="materialsSection">
+    <div class="section-head"><div><h2 id="listTitle">📘 جميع المحاضرات</h2><p data-i18n="libraryFiles">المواد والملفات المضافة إلى المكتبة.</p></div>
+     <button class="text-link" id="clearFilterBtn" type="button" data-i18n="showEveryone">عرض الجميع</button>
+    </div>
+    <div class="search-panel" role="search">
+     <input id="materialSearch" type="search" placeholder="🔎 ابحث باسم المحاضرة أو المادة..." aria-label="Search lectures">
+     <select id="subjectFilter" aria-label="Filter by subject"><option value="" data-i18n="allSubjects">كل المواد</option></select>
+     <button class="search-clear" id="resetSearchBtn" type="button" data-i18n="clearSearch">مسح البحث</button>
+    </div>
+    <p class="search-meta" id="searchMeta" aria-live="polite">جاري تحميل النتائج...</p>
+    <div id="materials" class="materials-list">جاري تحميل المحاضرات...</div>
+   </section>
+
+   <section class="section schedule">
+    <div class="section-head"><div><h2><span>🗓️</span><span data-i18n="studySpace">مساحة دراستك</span></h2><p data-i18n="organizeStudy">نظّم مراجعتك القادمة.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">01<small data-i18n="startVerb">ابدأ</small></div><div><strong data-i18n="chooseLesson">اختر المادة</strong><p data-i18n="chooseLessonDesc">حدد المادة التي تريد دراستها.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">02<small data-i18n="review">راجع</small></div><div><strong data-i18n="openLecture">افتح المحاضرة</strong><p data-i18n="openLectureDesc">اقرأ ملف PDF ودوّن ملاحظاتك.</p></div></div>
+    <div class="schedule-item"><div class="date-chip">03<small data-i18n="learn">تعلم</small></div><div><strong data-i18n="strengthen">ثبّت معلوماتك</strong><p data-i18n="strengthenDesc">راجع الأسئلة والملخصات المتوفرة.</p></div></div>
+    <p class="schedule-note" data-i18n="scheduleNote">هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.</p>
+   </section>
+  </div>
+
+  <section class="section admin-section" id="adminSection">
+   <div class="section-head"><div><h2><span>🔐</span><span data-i18n="adminLogin">دخول الأدمن</span></h2><p data-i18n="adminDesc">إدارة محتوى المكتبة وإضافة المحاضرات.</p></div></div>
+   <div id="loginArea">
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="loginBtn" class="primary-btn" type="button" data-i18n="login">تسجيل الدخول</button>
+    <p class="note" data-i18n="adminOnly">هذه المنطقة مخصصة لإدارة المكتبة.</p>
+   </div>
+   <div id="adminArea" class="hidden">
+    <div class="admin-label">ADMIN PANEL</div>
+    <h3 data-i18n="addLecture">إضافة محاضرة جديدة</h3>
+    <input id="title" placeholder="عنوان المحاضرة">
+    <select id="subjectSelect"></select>
+    <select id="materialCategory" aria-label="نوع الملف">
+     <option value="lecture">محاضرة دراسية</option>
+     <option value="midterm">Midterm Exams - أسئلة المد</option>
+    </select>
+    <div class="admin-grid">
+     <select id="stageSelect" aria-label="Stage"><option value="الثانية">المرحلة الثانية</option></select>
+     <select id="semesterSelect" aria-label="Semester"><option value="الأول">الفصل الدراسي الأول</option></select>
+     <select id="typeSelect" aria-label="Lecture type"><option value="نظري">نظري</option></select>
+    </div>
+    <p class="note" data-i18n="fixedCategory">التصنيف المعتمد: المرحلة الثانية · الفصل الدراسي الأول · نظري.</p>
+    <input id="pdfFile" type="file" accept="application/pdf">
+    <button id="uploadBtn" class="primary-btn" type="button" data-i18n="uploadLecture">رفع المحاضرة</button>
+    <button id="logoutBtn" class="secondary-btn" type="button" data-i18n="logout">تسجيل الخروج</button>
+    <p id="adminMessage" class="note"></p>
+   </div>
+  </section>
+ </main>
+</div>
+
+<footer>
+ <strong>LabXplain | Medical Laboratory Library</strong>
+ <p class="footer-desc" data-i18n="footerDesc">A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.</p>
+ <div data-i18n="developer">Designed &amp; Developed by Mustafa Ziad</div>
+ <div class="footer-links">
+  <a href="https://t.me/isosafawi" target="_blank" rel="noopener">Telegram: @isosafawi</a>
+  <a href="https://instagram.com/isusafawi" target="_blank" rel="noopener">Instagram: @isusafawi</a>
+  <span>WhatsApp: zct0</span>
+ </div>
+ <div class="footer-copy">© 2026 LabXplain. All Rights Reserved.</div>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://onphxrwjphjzlighaimf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x6K-SnM6bnLNZIjIRZeHAg_qRBRioZN";
+const BUCKET = "LabXplain bucket";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const subjects = [
+ {name:"Parasitology",icon:"🦠",ar:"الطفيليات"},
+ {name:"Physiology",icon:"💓",ar:"الفسلجة"},
+ {name:"Bacteriology",icon:"🧫",ar:"البكتيريا"},
+ {name:"Histology",icon:"🔬",ar:"الأنسجة"},
+ {name:"Chemistry",icon:"⚗️",ar:"الكيمياء"},
+ {name:"Biostatistics",icon:"📊",ar:"الإحصاء الحيوي"},
+ {name:"Computer application",icon:"💻",ar:"تطبيقات الحاسوب"},
+ {name:"MCQs file",icon:"📝",ar:"ملفات MCQ"}
+];
+const translations = {
+ ar:{
+  home:"الرئيسية",subjects:"المواد الدراسية",lectures:"المحاضرات",midtermTitle:"Midterm Exams",midtermDesc:"أسئلة امتحانات المد تيرم مرتبة حسب المادة.",midtermOpen:"الدخول إلى أسئلة المد",account:"حسابي / الأدمن",mainMenu:"القائمة الرئيسية",mySubjects:"موادي",questionBank:"بنك الأسئلة",
+  promoTitle:"رحلتك نحو التميز",promoText:"تعلم، راجع، وطور مهاراتك العلمية مع LabXplain.",welcome:"أهلاً بك في LabXplain 👋",heroText:"مكتبتك التعليمية لطلبة تقنيات التحليلات المرضية",
+  start:"ابدأ",journey:"رحلتك التعليمية",availableLectures:"المحاضرات المتوفرة",studySubjects:"المواد الدراسية",keepGoing:"استمر",future:"خطوة نحو مستقبل أفضل",
+  myStudySubjects:"موادي الدراسية",chooseSubject:"اختر المادة للوصول إلى محاضراتها وملفاتها.",showAll:"عرض الكل ←",showEveryone:"عرض الجميع",libraryFiles:"المواد والملفات المضافة إلى المكتبة.",
+  allSubjects:"كل المواد",clearSearch:"مسح البحث",studySpace:"مساحة دراستك",organizeStudy:"نظّم مراجعتك القادمة.",startVerb:"ابدأ",chooseLesson:"اختر المادة",chooseLessonDesc:"حدد المادة التي تريد دراستها.",
+  review:"راجع",openLecture:"افتح المحاضرة",openLectureDesc:"اقرأ ملف PDF ودوّن ملاحظاتك.",learn:"تعلم",strengthen:"ثبّت معلوماتك",strengthenDesc:"راجع الأسئلة والملخصات المتوفرة.",
+  scheduleNote:"هذه مساحة إرشادية للدراسة وليست جدول امتحانات رسمي.",adminLogin:"دخول الأدمن",adminDesc:"إدارة محتوى المكتبة وإضافة المحاضرات.",login:"تسجيل الدخول",adminOnly:"هذه المنطقة مخصصة لإدارة المكتبة.",
+  addLecture:"إضافة محاضرة جديدة",fixedCategory:"التصنيف المعتمد: المرحلة الثانية · الفصل الدراسي الأول · نظري.",uploadLecture:"رفع المحاضرة",logout:"تسجيل الخروج",
+  searchPlaceholder:"🔎 ابحث باسم المحاضرة أو المادة...",allLectures:"📘 جميع المحاضرات",lecturesFor:"📘 محاضرات",loading:"جاري تحميل المحاضرات...",loadingResults:"جاري تحميل النتائج...",
+  resultCount:(shown,total)=>`عرض ${shown} من أصل ${total} محاضرة`,noResults:"🔎 لم نعثر على نتائج مطابقة. جرّب تغيير كلمات البحث أو الفلتر.",noLectures:"📂 لا توجد محاضرات مضافة حالياً.",
+  viewPdf:"⬇ عرض / تحميل PDF",delete:"حذف",stage:"المرحلة الثانية",semester:"الفصل الدراسي الأول",type:"نظري",lectureCount:n=>`${n} محاضرة`,
+  loginFail:"فشل تسجيل الدخول. تأكد من البريد وكلمة المرور.",enterTitle:"اكتب عنوان المحاضرة واختر ملف PDF.",pdfOnly:"يرجى اختيار ملف PDF فقط.",uploading:"جاري رفع الملف...",
+  uploadFail:"فشل رفع الملف: ",insertFail:"تم رفع الملف لكن تعذرت إضافة بياناته: ",uploadSuccess:"تمت إضافة المحاضرة بنجاح.",deleteConfirm:"هل تريد حذف هذه المحاضرة نهائياً؟",
+  deleteFileFail:"تعذر حذف الملف: ",deleteRowFail:"تم حذف الملف لكن تعذر حذف بياناته.",loadFail:"تعذر تحميل المحاضرات. حاول تحديث الصفحة.",
+  footerDesc:"A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.",
+  developer:"Designed & Developed by Mustafa Ziad",materials:"المحاضرات"
+ },
+ en:{
+  home:"Home",subjects:"Subjects",lectures:"Lectures",midtermTitle:"Midterm Exams",midtermDesc:"Midterm exam questions organized by subject.",midtermOpen:"Open Midterm Exams",account:"Account / Admin",mainMenu:"MAIN MENU",mySubjects:"My Subjects",questionBank:"Question Bank",
+  promoTitle:"Your Journey to Excellence",promoText:"Learn, review, and develop your scientific skills with LabXplain.",welcome:"Welcome to LabXplain 👋",heroText:"Your learning library for Medical Laboratory Techniques students",
+  start:"Start",journey:"Your learning journey",availableLectures:"Available lectures",studySubjects:"Study subjects",keepGoing:"Keep going",future:"A step toward a better future",
+  myStudySubjects:"My Study Subjects",chooseSubject:"Choose a subject to access its lectures and files.",showAll:"Show all ←",showEveryone:"Show all",libraryFiles:"Materials and files added to the library.",
+  allSubjects:"All subjects",clearSearch:"Clear search",studySpace:"Your Study Space",organizeStudy:"Organize your next review.",startVerb:"START",chooseLesson:"Choose a subject",chooseLessonDesc:"Select the subject you want to study.",
+  review:"REVIEW",openLecture:"Open a lecture",openLectureDesc:"Read the PDF and take your notes.",learn:"LEARN",strengthen:"Strengthen your knowledge",strengthenDesc:"Review available questions and summaries.",
+  scheduleNote:"This is a study guide, not an official exam schedule.",adminLogin:"Admin Login",adminDesc:"Manage library content and add lectures.",login:"Sign in",adminOnly:"This area is reserved for library management.",
+  addLecture:"Add a New Lecture",fixedCategory:"Assigned category: Second Stage · First Semester · Theoretical.",uploadLecture:"Upload Lecture",logout:"Sign out",
+  searchPlaceholder:"🔎 Search by lecture or subject name...",allLectures:"📘 All Lectures",lecturesFor:"📘 Lectures:",loading:"Loading lectures...",loadingResults:"Loading results...",
+  resultCount:(shown,total)=>`Showing ${shown} of ${total} lectures`,noResults:"🔎 No matching results. Try changing your search or filter.",noLectures:"📂 No lectures have been added yet.",
+  viewPdf:"⬇ View / Download PDF",delete:"Delete",stage:"Second Stage",semester:"First Semester",type:"Theoretical",lectureCount:n=>`${n} lectures`,
+  loginFail:"Sign-in failed. Check your email and password.",enterTitle:"Enter a lecture title and choose a PDF file.",pdfOnly:"Please select a PDF file only.",uploading:"Uploading file...",
+  uploadFail:"Upload failed: ",insertFail:"File uploaded, but its details could not be saved: ",uploadSuccess:"Lecture added successfully.",deleteConfirm:"Are you sure you want to permanently delete this lecture?",
+  deleteFileFail:"Could not delete file: ",deleteRowFail:"File deleted, but its database record could not be deleted.",loadFail:"Could not load lectures. Please refresh the page.",
+  footerDesc:"A dedicated educational library designed to provide Medical Laboratory Techniques students with easy access to lectures, study materials, and scientific resources in one organized place.",
+  developer:"Designed & Developed by Mustafa Ziad",materials:"Lectures"
+ }
+};
+let currentLang = localStorage.getItem("labxplain-language") || "ar";
+let currentTheme = localStorage.getItem("labxplain-theme") || "light";
+let selectedSubject = "";
+let currentMaterialType = "lecture";
+let allMaterials = [];
+const $ = id => document.getElementById(id);
+const t = key => translations[currentLang][key];
+
+function applyTheme(){
+ document.documentElement.dataset.theme = currentTheme;
+ $("themeBtn").textContent = currentTheme === "dark" ? "☀️" : "🌙";
+ $("themeBtn").setAttribute("aria-label",currentLang === "ar" ? "تبديل المظهر" : "Toggle theme");
+}
+function applyLanguage(){
+ const isArabic = currentLang === "ar";
+ document.documentElement.lang = currentLang;
+ document.documentElement.dir = isArabic ? "rtl" : "ltr";
+ $("languageBtn").textContent = isArabic ? "EN" : "عربي";
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key = el.dataset.i18n;
+  if(translations[currentLang][key] !== undefined) el.textContent = translations[currentLang][key];
+ });
+ $("materialSearch").placeholder = t("searchPlaceholder");
+ $("email").placeholder = isArabic ? "البريد الإلكتروني" : "Email address";
+ $("password").placeholder = isArabic ? "كلمة المرور" : "Password";
+ $("title").placeholder = isArabic ? "عنوان المحاضرة" : "Lecture title";
+ $("listTitle").textContent = currentMaterialType === "midterm"
+  ? (currentLang === "ar" ? "📝 أسئلة Midterm Exams" : "📝 Midterm Exams")
+  : (selectedSubject ? `${t("lecturesFor")} ${subjectDisplay(selectedSubject)}` : t("allLectures"));
+ buildSubjectFilter();
+ renderSubjects();
+ renderMaterials();
+ applyTheme();
+}
+function subjectDisplay(name){
+ const item = subjects.find(s=>s.name===name);
+ return currentLang === "ar" && item ? item.ar : name;
+}
+function buildSubjectFilter(){
+ const select = $("subjectFilter");
+ const oldValue = select.value;
+ select.replaceChildren();
+ const all = document.createElement("option");all.value="";all.textContent=t("allSubjects");select.appendChild(all);
+ subjects.forEach(s=>{const op=document.createElement("option");op.value=s.name;op.textContent=subjectDisplay(s.name);select.appendChild(op);});
+ select.value = oldValue;
+ const adminSelect = $("subjectSelect");
+ const adminValue = adminSelect.value;
+ adminSelect.replaceChildren();
+ subjects.forEach(s=>{const op=document.createElement("option");op.value=s.name;op.textContent=subjectDisplay(s.name);adminSelect.appendChild(op);});
+ adminSelect.value = adminValue || subjects[0].name;
+}
+function renderSubjects(){
+ const box=$("subjects");box.replaceChildren();
+ subjects.forEach(subject=>{
+  const count=allMaterials.filter(item=>item.subject===subject.name&&(item.material_type||"lecture")==="lecture").length;
+  const btn=document.createElement("button");btn.type="button";btn.className="subject"+(selectedSubject===subject.name?" active":"");
+  const icon=document.createElement("span");icon.className="subject-icon";icon.textContent=subject.icon;
+  const name=document.createElement("strong");name.textContent=subjectDisplay(subject.name);
+  const small=document.createElement("small");small.textContent=currentLang==="ar"?"محاضرات + ملفات":"Lectures + files";
+  const counter=document.createElement("span");counter.className="subject-count";counter.textContent=t("lectureCount")(count);
+  const arrow=document.createElement("span");arrow.className="arrow";arrow.textContent=currentLang==="ar"?"←":"→";
+  btn.append(icon,name,small,counter,arrow);
+  btn.addEventListener("click",()=>{
+   currentMaterialType="lecture";selectedSubject=subject.name;$("subjectFilter").value=subject.name;renderSubjects();renderMaterials();
+   $("materialsSection").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  box.appendChild(btn);
+ });
+}
+function clearFilter(){
+ currentMaterialType="lecture";
+ selectedSubject="";$("subjectFilter").value="";document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));renderMaterials();renderSubjects();
+}
+$("midtermEntryBtn").addEventListener("click",()=>{
+ currentMaterialType="midterm";
+ selectedSubject="";
+ $("subjectFilter").value="";
+ $("materialSearch").value="";
+ renderSubjects();
+ renderMaterials();
+ $("materialsSection").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("showAllBtn").addEventListener("click",clearFilter);
+$("clearFilterBtn").addEventListener("click",clearFilter);
+$("materialSearch").addEventListener("input",renderMaterials);
+$("subjectFilter").addEventListener("change",event=>{selectedSubject=event.target.value;renderSubjects();renderMaterials();});
+$("resetSearchBtn").addEventListener("click",()=>{$("materialSearch").value="";$("subjectFilter").value="";clearFilter();});
+$("themeBtn").addEventListener("click",()=>{currentTheme=currentTheme==="dark"?"light":"dark";localStorage.setItem("labxplain-theme",currentTheme);applyTheme();});
+$("languageBtn").addEventListener("click",()=>{currentLang=currentLang==="ar"?"en":"ar";localStorage.setItem("labxplain-language",currentLang);applyLanguage();});
+
+async function loadMaterials(){
+ const container = $("materials");
+ container.textContent = t("loading");
+
+ try {
+  // Keep the existing materials query and storage paths intact; filters are local.
+  const { data, error } = await db
+   .from("materials")
+   .select("*")
+   .order("created_at", { ascending: false });
+
+  if(error) {
+   console.error("Supabase load error:", error);
+   container.textContent =
+    "خطأ تحميل المحاضرات: " + (error.message || t("loadFail"));
+   $("searchMeta").textContent =
+    error.code || "Database Error";
+   return;
+  }
+
+  allMaterials = data || [];
+  $("materialCount").textContent = allMaterials.length;
+  $("midtermCount").textContent = currentLang==="ar"
+   ? `${allMaterials.filter(item=>(item.material_type||"lecture")==="midterm").length} ملف`
+   : `${allMaterials.filter(item=>(item.material_type||"lecture")==="midterm").length} files`;
+
+  renderSubjects();
+  renderMaterials();
+
+ } catch(error) {
+  console.error("Unexpected error while loading materials:", error);
+  container.textContent =
+   "خطأ اتصال: " + (error.message || "تحقق من الاتصال");
+  $("searchMeta").textContent = "Connection Error";
+ }
+}
+function renderMaterials(){
+ const container=$("materials");
+ if(!container)return;
+ const heading=$("listTitle");
+ const searchTerm=$("materialSearch").value.trim().toLocaleLowerCase();
+ const subjectFilter=$("subjectFilter").value;
+ const activeSubject=subjectFilter||selectedSubject;
+ heading.textContent=currentMaterialType==="midterm"
+  ? (currentLang==="ar"?"📝 أسئلة Midterm Exams":"📝 Midterm Exams")
+  : (activeSubject?`${t("lecturesFor")} ${subjectDisplay(activeSubject)}`:t("allLectures"));
+ const filtered=allMaterials.filter(item=>{
+  const matchesType=(item.material_type||"lecture")===currentMaterialType;
+  const matchesSubject=!activeSubject||item.subject===activeSubject;
+  const searchable=[item.title,item.subject,item.file_name].filter(Boolean).join(" ").toLocaleLowerCase();
+  return matchesType&&matchesSubject&&(!searchTerm||searchable.includes(searchTerm));
+ });
+ $("searchMeta").textContent=t("resultCount")(filtered.length,allMaterials.length);
+ container.replaceChildren();
+ if(filtered.length===0){
+  const empty=document.createElement("div");empty.className="empty";
+  empty.textContent=currentMaterialType==="midterm"
+   ? (currentLang==="ar"?"📂 لا توجد ملفات أسئلة مد مضافة حالياً.":"📂 No midterm files have been added yet.")
+   : (searchTerm||activeSubject?t("noResults"):t("noLectures"));container.appendChild(empty);return;
+ }
+ const isAdmin=!$("adminArea").classList.contains("hidden");
+ filtered.forEach(item=>{
+  const box=document.createElement("div");box.className="file";
+  const info=document.createElement("div");info.className="file-info";
+  const name=document.createElement("strong");name.textContent="📄 "+item.title;
+  const details=document.createElement("small");details.textContent=subjectDisplay(item.subject)+(currentMaterialType==="midterm"?" · Midterm Exams":"");
+  const tags=document.createElement("div");tags.className="file-tags";
+  const stage=document.createElement("span");stage.className="tag";stage.textContent=currentLang==="ar"?"المرحلة: الثانية":"Stage: Second";
+  const semester=document.createElement("span");semester.className="tag";semester.textContent=currentLang==="ar"?"الفصل: الأول":"Semester: First";
+  const type=document.createElement("span");type.className="tag";type.textContent=currentLang==="ar"?"النوع: نظري":"Type: Theoretical";
+  tags.append(stage,semester,type);info.append(name,details,tags);
+  const actions=document.createElement("div");actions.className="file-actions";
+  const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(item.file_path);
+  const link=document.createElement("a");link.className="pdf-link";link.href=urlData.publicUrl;link.target="_blank";link.rel="noopener";link.textContent=t("viewPdf");actions.appendChild(link);
+
+  // Direct PDF download: Supabase Storage's download query requests
+  // Content-Disposition: attachment, so the browser downloads the file.
+  const download=document.createElement("a");
+  download.className="download-link";
+  const downloadName=item.file_name||((item.title||"lecture")+".pdf");
+  download.href=urlData.publicUrl+(urlData.publicUrl.includes("?")?"&":"?")+"download="+encodeURIComponent(downloadName);
+  download.setAttribute("download",downloadName);
+  download.textContent=currentLang==="ar"?"⬇ تنزيل":"⬇ Download";
+  download.setAttribute("aria-label",currentLang==="ar"?"تنزيل المحاضرة":"Download lecture");
+  actions.appendChild(download);
+
+  if(isAdmin){const del=document.createElement("button");del.type="button";del.className="danger";del.textContent=t("delete");del.addEventListener("click",()=>deleteMaterial(item));actions.appendChild(del);}
+  box.append(info,actions);container.appendChild(box);
+ });
+}
+
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim();const password=$("password").value;
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){alert(t("loginFail"));return;}await checkSession();
+});
+async function checkSession(){
+ const {data}=await db.auth.getSession();const loggedIn=!!data.session;
+ $("loginArea").classList.toggle("hidden",loggedIn);$("adminArea").classList.toggle("hidden",!loggedIn);
+ await loadMaterials();
+}
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();await checkSession();});
+
+$("uploadBtn").addEventListener("click",async()=>{
+ const title=$("title").value.trim();const subject=$("subjectSelect").value;const materialType=$("materialCategory").value;const file=$("pdfFile").files[0];const message=$("adminMessage");
+ if(!title||!file){message.textContent=t("enterTitle");return;}
+ if(file.type!=="application/pdf"){message.textContent=t("pdfOnly");return;}
+ const safeName=file.name.replace(/[^a-zA-Z0-9.-]/g,"");
+ const path=(materialType==="midterm"?"Midterm Exams/":"")+subject+"/"+Date.now()+"-"+safeName;
+ message.textContent=t("uploading");
+ const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
+ if(uploadError){message.textContent=t("uploadFail")+uploadError.message;return;}
+ const {error:insertError}=await db.from("materials").insert({
+  title,subject,file_name:file.name,file_path:path,material_type:materialType,
+  stage:"الثانية",semester:"الأول",lecture_type:"نظري"
+ });
+ if(insertError){
+  await db.storage.from(BUCKET).remove([path]);
+  message.textContent=t("insertFail")+insertError.message;return;
+ }
+ message.textContent=materialType==="midterm"
+  ? (currentLang==="ar"?"تمت إضافة ملف أسئلة المد بنجاح.":"Midterm file added successfully.")
+  : t("uploadSuccess");
+ $("title").value="";$("pdfFile").value="";await loadMaterials();
+});
+async function deleteMaterial(item){
+ if(!confirm(t("deleteConfirm")))return;
+ const {error:fileError}=await db.storage.from(BUCKET).remove([item.file_path]);
+ if(fileError){alert(t("deleteFileFail")+fileError.message);return;}
+ const {error:rowError}=await db.from("materials").delete().eq("id",item.id);
+ if(rowError){alert(t("deleteRowFail"));return;}
+ await loadMaterials();
+}
+
+/* Small click ripple effect */
+document.addEventListener("click",event=>{
+ const control=event.target.closest("button,.pdf-link");if(!control)return;
+ const rect=control.getBoundingClientRect();const size=Math.max(rect.width,rect.height)*2;
+ const ripple=document.createElement("span");ripple.className="ripple";ripple.style.width=size+"px";ripple.style.height=size+"px";
+ ripple.style.left=(event.clientX-rect.left-size/2)+"px";ripple.style.top=(event.clientY-rect.top-size/2)+"px";
+ const old=control.querySelector(".ripple");if(old)old.remove();control.appendChild(ripple);
+ ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+});
+
+applyLanguage();
+applyTheme();
+db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0);});
+checkSession();
+</script>
+</body>
+</html>
